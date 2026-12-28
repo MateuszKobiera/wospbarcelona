@@ -5,7 +5,9 @@ const slotmarket = 'https://slotmarket.pl/pl/event/details/840/21-bieg-wosp-poli
 export const bieg2027Zapisy: NewsSource = {
     slug: 'bieg-policz-sie-z-cukrzyca-2027-barcelona-zapisy',
     date: '2026-12-28',
-    coverImage: '/images/2027/grafiki/bieg-koszulka.jpg',
+    coverImage: '/images/2027/grafiki/bieg-logo.jpg',
+    coverFit: 'contain',
+    thumbnailImage: '/images/2027/grafiki/bieg-logo.jpg',
     tags: ['35FinałWOŚP', 'BiegWOŚP', 'PoliczSięZCukrzycą', 'Barcelona'],
     sources: [{ label: 'Slotmarket – 21. Bieg WOŚP (wirtualny)', url: slotmarket }],
     content: {

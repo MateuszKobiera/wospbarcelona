@@ -52,9 +52,9 @@ export default async function BlogPostPage({
         </div>
         {/* Hero cover */}
         {post.coverImage && (
-          <div className="mb-6 overflow-hidden rounded-xl border border-red-100 shadow-sm">
+          <div className="mb-6 overflow-hidden rounded-xl border border-red-100 shadow-sm bg-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={post.coverImage} alt={post.title} className="w-full h-56 md:h-72 object-cover" />
+            <img src={post.coverImage} alt={post.title} className={post.coverFit === 'contain' ? 'w-full h-56 md:h-72 object-contain' : 'w-full h-56 md:h-72 object-cover'} />
           </div>
         )}
 

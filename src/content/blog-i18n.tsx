@@ -82,6 +82,7 @@ export type BlogPostI18n = {
     slug: string;
     date: string;
     coverImage?: string;
+    coverFit?: 'contain';
     /** Optional image used for listing thumbnails (blog list, home page); falls back to coverImage. */
     thumbnailImage?: string;
     tags?: string[];
@@ -3642,6 +3643,7 @@ export function getPostBySlugAndLocale(slug: string, locale: string) {
         slug: post.slug,
         date: post.date,
         coverImage: post.coverImage,
+        coverFit: post.coverFit,
         tags: post.tags,
         ageGate: post.ageGate,
         social: post.social,

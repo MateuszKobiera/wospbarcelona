@@ -54,7 +54,8 @@ const allEvents = [
     location: 'Barcelona',
     locationTbd: true,
     category: 'Bieg',
-    image: '/images/kalendarz/bieg-2027-zapowiedz.jpg',
+    image: '/images/kalendarz/bieg-2027-logo.jpg',
+    imageFit: 'contain',
     gallery: [],
     registrationRequired: true,
     registrationLink: 'https://slotmarket.pl/pl/event/details/840/21-bieg-wosp-policz-sie-z-cukrzyca-wirtualny',
@@ -520,6 +521,19 @@ export default function EventPage() {
 
         {/* Event header */}
         <div className="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+          {event.imageFit === 'contain' ? (
+            <>
+              <div className="relative h-64 md:h-80 bg-white">
+                <Image src={event.image} alt={eventTitle} fill className="object-contain" />
+              </div>
+              <div className="border-t border-gray-100 p-4 md:p-6">
+                <span className="inline-block bg-red-600 text-white text-sm px-3 py-1 rounded-full mb-2">
+                  {eventCategory}
+                </span>
+                <h1 className="text-2xl md:text-4xl font-bold text-gray-900">{eventTitle}</h1>
+              </div>
+            </>
+          ) : (
           <div className="relative h-64 md:h-80">
             <Image
               src={event.image}
@@ -537,6 +551,7 @@ export default function EventPage() {
               </h1>
             </div>
           </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

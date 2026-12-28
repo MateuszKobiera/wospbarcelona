@@ -79,6 +79,8 @@ export type NewsSource = {
     slug: string;
     date: string;
     coverImage: string;
+    /** Show the header image whole (posters, logos) instead of cropping it. */
+    coverFit?: 'contain';
     thumbnailImage?: string;
     tags: string[];
     /** Require 18+ confirmation before the article body is shown */
@@ -291,6 +293,7 @@ export function buildPost(src: NewsSource): BlogPostI18n {
         slug: src.slug,
         date: src.date,
         coverImage: src.coverImage,
+        coverFit: src.coverFit,
         thumbnailImage: src.thumbnailImage,
         tags: src.tags,
         ageGate: src.ageGate,
