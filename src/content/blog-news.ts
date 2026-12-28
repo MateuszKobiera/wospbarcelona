@@ -32,6 +32,7 @@ import { wospWLiczbach } from '@/content/news/wosp-w-liczbach-1993-2026';
 import { reisIOrszak } from '@/content/news/reis-magos-cavalcada-i-orszak';
 
 import { bieg2027Zapisy } from '@/content/news/bieg-policz-sie-z-cukrzyca-2027-zapisy';
+import { biegOstatnieDni } from '@/content/news/bieg-ostatnie-dni-zapisow';
 
 /**
  * Data-driven articles (one file per article in `src/content/news/`).
@@ -62,6 +63,7 @@ export const newsPostsI18n: BlogPostI18n[] = [
     grafiki2027,
     kolorowanki35,
     bieg2027Zapisy,
+    biegOstatnieDni,
     owsiakOrkiestraGraDalej,
     // Scheduled (hidden until their `date`, see blog-i18n.tsx)
     najciekawszeLicytacje,
