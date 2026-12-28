@@ -46,12 +46,16 @@ function ConsentGate({
   name,
   profileUrl,
   buttonClass,
+  loadLabel,
+  openLabel,
   children,
 }: {
   provider: string;
   name: string;
   profileUrl: string;
   buttonClass: string;
+  loadLabel?: string;
+  openLabel?: string;
   children: ReactNode;
 }) {
   const t = useTranslations('social.embed');
@@ -72,14 +76,14 @@ function ConsentGate({
           }}
           className={`mt-5 inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-gray-900 ${buttonClass}`}
         >
-          {t('load', { name })}
+          {loadLabel ?? t('load', { name })}
         </button>
         <label className="mt-4 inline-flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
           <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 accent-red-600" />
           {t('remember')}
         </label>
         <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="mt-4 text-sm font-semibold text-red-700 hover:underline">
-          {t('openProfile', { name })}
+          {openLabel ?? t('openProfile', { name })}
         </a>
       </div>
     );
@@ -89,9 +93,9 @@ function ConsentGate({
     <div>
       <div className="overflow-hidden rounded-xl border border-red-100 bg-white shadow-sm">{children}</div>
       <p className="mt-2 text-sm text-gray-700">
-        {t('fallback', { name })}{' '}
+        {!openLabel && t('fallback', { name })}{' '}
         <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-red-700 hover:underline">
-          {t('openProfileShort', { name })}
+          {openLabel ?? t('openProfileShort', { name })}
         </a>
       </p>
       <button
@@ -190,6 +194,35 @@ export function InstagramFeed() {
         scrolling="no"
       />
     </ConsentGate>
+  );
+}
+
+/* ---------- Instagram: single reel ---------- */
+
+export function InstagramReel({ id }: { id: string }) {
+  const t = useTranslations('social.instagram');
+  const url = `https://www.instagram.com/reel/${id}/`;
+  return (
+    <div className="not-prose mx-auto w-full max-w-md">
+      <ConsentGate
+        provider="instagram"
+        name="Instagram"
+        profileUrl={url}
+        loadLabel={t('loadReel')}
+        openLabel={t('openReel')}
+        buttonClass="bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]"
+      >
+        <iframe
+          title={t('reelTitle')}
+          src={`${url}embed/`}
+          className="block w-full border-0"
+          height={720}
+          loading="lazy"
+          allow="encrypted-media; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      </ConsentGate>
+    </div>
   );
 }
 

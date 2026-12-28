@@ -5,10 +5,11 @@ import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { HeartHandshakeIcon, StoreIcon, UsersIcon, FlagIcon, Heart, ArrowRight, Sparkles } from 'lucide-react';
-import { siFacebook, siInstagram, siYoutube } from 'simple-icons/icons';
+import { siTiktok, siYoutube } from 'simple-icons/icons';
 import { SponsorsMarquee } from '@/components/SponsorsMarquee';
 import { ContactForm } from '@/components/ContactForm';
 import { HomeNews } from '@/components/HomeNews';
+import { FacebookFeed, InstagramFeed } from '@/components/SocialEmbeds';
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'home' });
+  const ts = await getTranslations({ locale, namespace: 'social' });
   const fundsRaisedValue = locale === 'en' ? '48k €+' : locale === 'pl' ? '48 tys. €+' : '48 mil €+';
 
   return (
@@ -134,33 +136,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="text-gray-600">{t('socials.description')}</p>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
-            <Link href="https://facebook.com/sztabWOSPBarcelona" target="_blank" rel="noopener noreferrer" className="block">
-              <Card className="border-gray-200 transition hover:shadow-md hover:-translate-y-0.5 cursor-pointer h-full">
-                <CardContent className="p-4 text-center">
-                  <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-3">
-                    <svg role="img" viewBox="0 0 24 24" className="w-6 h-6 text-blue-600 fill-current" aria-hidden>
-                      <path d={siFacebook.path} />
-                    </svg>
-                  </div>
-                  <div className="text-sm font-semibold text-gray-900">Facebook</div>
-                </CardContent>
-              </Card>
-            </Link>
+          {/* Latest posts: Facebook + Instagram */}
+          <div className="mt-10 grid gap-8 lg:grid-cols-2 items-start">
+            <section>
+              <h3 className="text-xl font-bold text-gray-900 border-l-4 border-red-600 pl-3 mb-4">{ts('facebook.title')}</h3>
+              <FacebookFeed />
+            </section>
+            <section>
+              <h3 className="text-xl font-bold text-gray-900 border-l-4 border-red-600 pl-3 mb-4">{ts('instagram.title')}</h3>
+              <InstagramFeed />
+            </section>
+          </div>
 
-            <Link href="https://instagram.com/wospbarcelona" target="_blank" rel="noopener noreferrer" className="block">
-              <Card className="border-gray-200 transition hover:shadow-md hover:-translate-y-0.5 cursor-pointer h-full">
-                <CardContent className="p-4 text-center">
-                  <div className="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
-                    <svg role="img" viewBox="0 0 24 24" className="w-6 h-6 text-pink-600 fill-current" aria-hidden>
-                      <path d={siInstagram.path} />
-                    </svg>
-                  </div>
-                  <div className="text-sm font-semibold text-gray-900">Instagram</div>
-                </CardContent>
-              </Card>
-            </Link>
-
+          {/* Channel links: YouTube + TikTok */}
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
             <Link href="https://www.youtube.com/@sztabwospbarcelona3771" target="_blank" rel="noopener noreferrer" className="block">
               <Card className="border-gray-200 transition hover:shadow-md hover:-translate-y-0.5 cursor-pointer h-full">
                 <CardContent className="p-4 text-center">
@@ -170,6 +159,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     </svg>
                   </div>
                   <div className="text-sm font-semibold text-gray-900">YouTube</div>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="https://www.tiktok.com/@wospbarcelona" target="_blank" rel="noopener noreferrer" className="block">
+              <Card className="border-gray-200 transition hover:shadow-md hover:-translate-y-0.5 cursor-pointer h-full">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3">
+                    <svg role="img" viewBox="0 0 24 24" className="w-6 h-6 text-gray-900 fill-current" aria-hidden>
+                      <path d={siTiktok.path} />
+                    </svg>
+                  </div>
+                  <div className="text-sm font-semibold text-gray-900">TikTok</div>
                 </CardContent>
               </Card>
             </Link>

@@ -14,11 +14,11 @@ export interface AboutCta {
 export interface AboutExtraLocale {
   tabs: Record<ExtraKey, Partial<AboutTab>>;
   cta: AboutCta;
-  labels: { facts: string; faq: string; chartNote: string };
+  labels: { facts: string; faq: string; chartNote: string; photo: string };
 }
 
 const pl: AboutExtraLocale = {
-  labels: { facts: 'Czy wiesz, że…', faq: 'Najczęstsze pytania', chartNote: 'Wybrane Finały, kwoty ostateczne (mln zł).' },
+  labels: { facts: 'Czy wiesz, że…', faq: 'Najczęstsze pytania', photo: 'Zdjęcie', chartNote: 'Wybrane Finały, kwoty ostateczne (mln zł).' },
   cta: {
     title: 'Zagraj z nami',
     text: 'Sztab WOŚP Barcelona to ludzie tacy jak Ty. Możesz dołączyć jako wolontariusz, pomóc jednorazowo, zostać sponsorem albo po prostu wesprzeć zbiórkę.',
@@ -226,7 +226,7 @@ const pl: AboutExtraLocale = {
 };
 
 const en: AboutExtraLocale = {
-  labels: { facts: 'Did you know…', faq: 'Frequently asked questions', chartNote: 'Selected Finales, final amounts (PLN million).' },
+  labels: { facts: 'Did you know…', faq: 'Frequently asked questions', photo: 'Photo', chartNote: 'Selected Finales, final amounts (PLN million).' },
   cta: {
     title: 'Play with us',
     text: 'The WOŚP Barcelona staff is made of people like you. You can join as a volunteer, help once, become a sponsor, or simply support the collection.',
@@ -434,7 +434,7 @@ const en: AboutExtraLocale = {
 };
 
 const es: AboutExtraLocale = {
-  labels: { facts: '¿Sabías que…?', faq: 'Preguntas frecuentes', chartNote: 'Finales seleccionadas, importes definitivos (millones de zlotys).' },
+  labels: { facts: '¿Sabías que…?', faq: 'Preguntas frecuentes', photo: 'Foto', chartNote: 'Finales seleccionadas, importes definitivos (millones de zlotys).' },
   cta: {
     title: 'Toca con nosotros',
     text: 'El cuartel WOŚP Barcelona está formado por personas como tú. Puedes unirte como voluntario, ayudar una vez, ser patrocinador o simplemente apoyar la recaudación.',
@@ -642,7 +642,7 @@ const es: AboutExtraLocale = {
 };
 
 const ca: AboutExtraLocale = {
-  labels: { facts: 'Sabies que…?', faq: 'Preguntes freqüents', chartNote: 'Finals seleccionades, imports definitius (milions de zlotys).' },
+  labels: { facts: 'Sabies que…?', faq: 'Preguntes freqüents', photo: 'Foto', chartNote: 'Finals seleccionades, imports definitius (milions de zlotys).' },
   cta: {
     title: 'Toca amb nosaltres',
     text: 'El quarter WOŚP Barcelona està format per persones com tu. Pots unir-te com a voluntari, ajudar una vegada, ser patrocinador o simplement donar suport a la recaptació.',

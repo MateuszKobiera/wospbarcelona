@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getPostBySlugAndLocale } from '@/content/blog-i18n';
-import { Facebook, Instagram, MessageSquare } from 'lucide-react';
+import { Facebook, Instagram } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { RelatedPosts } from '@/components/RelatedPosts';
 import { PostNavigation } from '@/components/PostNavigation';
+import { AgeGate } from '@/components/AgeGate';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: post.excerpt || post.title,
       type: 'article',
       publishedTime: post.date,
-      images: post.coverImage ? [{ url: post.coverImage }] : undefined,
+      // Social networks don't render SVG: use the PNG twin of an SVG cover
+      images: post.coverImage ? [{ url: post.coverImage.replace(/\.svg$/, '.png') }] : undefined,
     },
   };
 }
@@ -65,7 +67,8 @@ export default async function BlogPostPage({
 
             {/* Excerpt hidden on single post per request */}
 
-            {post.sections.map((s, i) => (
+            {(() => {
+              const body = post.sections.map((s, i) => (
               <section key={i} className="space-y-3">
                 {s.title && (
                   <h2 className="text-xl font-semibold text-gray-900">{s.title}</h2>
@@ -74,7 +77,9 @@ export default async function BlogPostPage({
                   {s.body}
                 </div>
               </section>
-            ))}
+              ));
+              return post.ageGate ? <AgeGate locale={locale}>{body}</AgeGate> : <>{body}</>;
+            })()}
 
             {/* removed original source link per request */}
 

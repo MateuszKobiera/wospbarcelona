@@ -417,9 +417,9 @@
       },
       "12": {
         "title": "21st WOŚP Run \"Policz się z cukrzycą\"",
-        "description": "On Sunday 24 January 2027 we run in Barcelona! The route, start time and registration will be announced soon.",
+        "description": "On Sunday 17 January 2027 we run in Barcelona! The route, start time and registration will be announced soon.",
         "location": "Barcelona – venue to be announced",
-        "fullDescription": "The WOŚP run \"Policz się z cukrzycą\" (\"Count yourself in against diabetes\") is back in Barcelona! We will run on Sunday 24 January 2027, one week before the 35th WOŚP Finale.\n\nMore information – start location, route, time and registration – will be announced soon. Follow us on Facebook and check back on this page.\n\nQuestions? Write to us: biegwospbarcelona@gmail.com"
+        "fullDescription": "The WOŚP run \"Policz się z cukrzycą\" (\"Count yourself in against diabetes\") is back in Barcelona! We will run on Sunday 17 January 2027, two weeks before the 35th WOŚP Finale.\n\nMore information – start location, route, time and registration – will be announced soon. Follow us on Facebook and check back on this page.\n\nQuestions? Write to us: biegwospbarcelona@gmail.com"
       },
       "11": {
         "title": "35th WOŚP Finale in Barcelona",
@@ -788,7 +788,10 @@
     },
     "instagram": {
       "title": "Latest Instagram posts",
-      "iframeTitle": "Latest WOŚP Barcelona posts on Instagram"
+      "iframeTitle": "Latest WOŚP Barcelona posts on Instagram",
+      "loadReel": "Show the Instagram video",
+      "openReel": "Open the video on Instagram →",
+      "reelTitle": "WOŚP Barcelona video on Instagram"
     },
     "tiktok": {
       "title": "Latest TikTok videos"

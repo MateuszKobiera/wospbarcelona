@@ -94,7 +94,7 @@ export const grafiki2027: NewsSource = {
                 {
                     title: 'Grafiki na bieg, aukcje, mapę i odliczanie',
                     p: [
-                        'Ta sama oprawa wraca w każdym materiale Finału. **21. Bieg „Policz się z cukrzycą”** odbędzie się 30 stycznia 2027 roku, dzień przed Finałem, i jest w tym roku utrzymany w barwach niebiesko-pomarańczowych, z logo biegu otoczonym płatkami śniegu. W Barcelonie biegamy razem z WOŚP od 2021 roku, a hasło biegu, „Biegamy w Polsce i na świecie”, pasuje do nas wyjątkowo.',
+                        'Ta sama oprawa wraca w każdym materiale Finału. **21. Bieg „Policz się z cukrzycą”** odbędzie się 17 stycznia 2027 roku, dwa tygodnie przed Finałem, i jest w tym roku utrzymany w barwach niebiesko-pomarańczowych, z logo biegu otoczonym płatkami śniegu. W Barcelonie biegamy razem z WOŚP od 2021 roku, a hasło biegu, „Biegamy w Polsce i na świecie”, pasuje do nas wyjątkowo.',
                     ],
                     image: im('bieg-koszulka', 'Pomarańczowa koszulka biegowa 21. Biegu Policz się z cukrzycą z grafiką 35. Finału', 'Koszulka biegowa z hasłem „Bieg dobrze robi”.', 'contain'),
                 },
@@ -228,7 +228,7 @@ export const grafiki2027: NewsSource = {
                 {
                     title: 'Graphics for the run, auctions, map and countdown',
                     p: [
-                        'The same look returns in every Finale material. The **21st “Count yourself in with diabetes” Run** takes place on 30 January 2027, the day before the Finale, and this year it is in blue and orange, with the run\'s logo surrounded by snowflakes. We have been running with WOŚP in Barcelona since 2021, and the run\'s slogan, “We run in Poland and around the world”, suits us especially well.',
+                        'The same look returns in every Finale material. The **21st “Count yourself in with diabetes” Run** takes place on 17 January 2027, two weeks before the Finale, and this year it is in blue and orange, with the run\'s logo surrounded by snowflakes. We have been running with WOŚP in Barcelona since 2021, and the run\'s slogan, “We run in Poland and around the world”, suits us especially well.',
                     ],
                     image: im('bieg-koszulka', 'Orange running shirt of the 21st Run with the 35th Finale graphics', 'The running shirt reading “Bieg dobrze robi” (“Running does you good”).', 'contain'),
                 },
@@ -360,7 +360,7 @@ export const grafiki2027: NewsSource = {
                 {
                     title: 'Gráficos de la carrera, las subastas, el mapa y la cuenta atrás',
                     p: [
-                        'La misma imagen vuelve en todos los materiales del Final. La **21.ª carrera «Cuéntate con la diabetes»** se celebra el 30 de enero de 2027, el día antes del Final, y este año va en azul y naranja, con el logo de la carrera rodeado de copos de nieve. Corremos con WOŚP en Barcelona desde 2021 y el lema de la carrera, «Corremos en Polonia y en el mundo», nos encaja especialmente.',
+                        'La misma imagen vuelve en todos los materiales del Final. La **21.ª carrera «Cuéntate con la diabetes»** se celebra el 17 de enero de 2027, dos semanas antes del Final, y este año va en azul y naranja, con el logo de la carrera rodeado de copos de nieve. Corremos con WOŚP en Barcelona desde 2021 y el lema de la carrera, «Corremos en Polonia y en el mundo», nos encaja especialmente.',
                     ],
                     image: im('bieg-koszulka', 'Camiseta naranja de la 21.ª carrera con los gráficos del 35.º Final', 'La camiseta de la carrera con el lema «Bieg dobrze robi» («Correr sienta bien»).', 'contain'),
                 },
@@ -492,7 +492,7 @@ export const grafiki2027: NewsSource = {
                 {
                     title: 'Gràfics de la cursa, les subhastes, el mapa i el compte enrere',
                     p: [
-                        'La mateixa imatge torna a tots els materials del Final. La **21a cursa «Compta amb la diabetis»** se celebra el 30 de gener de 2027, el dia abans del Final, i enguany va en blau i taronja, amb el logo de la cursa envoltat de flocs de neu. Correm amb WOŚP a Barcelona des del 2021 i el lema de la cursa, «Correm a Polònia i al món», ens escau especialment.',
+                        'La mateixa imatge torna a tots els materials del Final. La **21a cursa «Compta amb la diabetis»** se celebra el 17 de gener de 2027, dues setmanes abans del Final, i enguany va en blau i taronja, amb el logo de la cursa envoltat de flocs de neu. Correm amb WOŚP a Barcelona des del 2021 i el lema de la cursa, «Correm a Polònia i al món», ens escau especialment.',
                     ],
                     image: im('bieg-koszulka', 'Samarreta taronja de la 21a cursa amb els gràfics del 35è Final', 'La samarreta de la cursa amb el lema «Bieg dobrze robi» («Córrer et fa bé»).', 'contain'),
                 },

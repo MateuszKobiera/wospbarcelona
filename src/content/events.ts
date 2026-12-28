@@ -17,7 +17,7 @@ export type EventSummary = {
 export const upcomingEventsData: EventSummary[] = [
   {
     id: 12,
-    date: '2027-01-24',
+    date: '2027-01-17',
     categoryKey: 'run',
     image: '/images/kalendarz/bieg-2027-zapowiedz.jpg'
   },

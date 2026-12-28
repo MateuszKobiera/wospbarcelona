@@ -1,6 +1,6 @@
 import { isValidElement, type ReactNode } from 'react';
 import { getMessages } from 'next-intl/server';
-import { blogPostsI18n } from '@/content/blog-i18n';
+import { getPublishedPosts } from '@/content/blog-i18n';
 import { upcomingEventsData, pastEventsData } from '@/content/events';
 
 export type SearchCategory = 'blog' | 'events' | 'sponsors' | 'about';
@@ -85,7 +85,7 @@ export async function buildSearchIndex(locale: string): Promise<SearchEntry[]> {
   const entries: SearchEntry[] = [];
 
   // --- Blog -------------------------------------------------------------
-  for (const post of blogPostsI18n) {
+  for (const post of getPublishedPosts()) {
     const content = post.content[locale as keyof typeof post.content] ?? post.content.pl;
     const body: string[] = [];
     for (const section of content.sections) {

@@ -5,16 +5,44 @@ import { useLocale, useTranslations } from 'next-intl';
 import { ExternalLink, ChevronDown, Lightbulb, HelpCircle, Heart, HeartHandshakeIcon, StoreIcon, UsersIcon, FlagIcon, ArrowRight, Baby, Calendar, Users } from 'lucide-react';
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { BlogPhotoGallery } from '@/components/BlogPhotoGallery';
 import { final34GalleryPhotos } from '@/content/final34Gallery';
 import { siFacebook, siInstagram, siYoutube } from 'simple-icons/icons';
 import { getAboutContent, type AboutTab, type AboutTabKey } from '@/content/about-i18n';
+import { getAboutPhotos, type LocalizedPhoto } from '@/content/about-photos';
 import { getAboutExtra, type AboutExtraLocale } from '@/content/about-extra-i18n';
 
 const TAB_ORDER: AboutTabKey[] = ['wosp', 'scale', 'support', 'world', 'staffs', 'barcelona'];
 
 function isTabKey(value: string): value is AboutTabKey {
     return (TAB_ORDER as string[]).includes(value);
+}
+
+function PhotoFigure({ photo, label }: { photo: LocalizedPhoto; label: string }) {
+    return (
+        <figure className="rounded-xl bg-white border border-red-100 shadow-sm overflow-hidden">
+            <div className="relative aspect-[4/3] bg-gray-100">
+                <Image
+                    src={photo.src}
+                    alt={photo.caption}
+                    fill
+                    sizes="(min-width: 768px) 520px, 100vw"
+                    className={photo.fit === 'contain' ? 'object-contain' : 'object-cover'}
+                />
+            </div>
+            <figcaption className="p-4">
+                <p className="text-sm text-gray-800 leading-relaxed">{photo.caption}</p>
+                <p className="text-xs text-gray-500 mt-2">
+                    {label}:{' '}
+                    <a href={photo.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-red-600">
+                        {photo.author}
+                    </a>
+                    , {photo.license}, Wikimedia Commons
+                </p>
+            </figcaption>
+        </figure>
+    );
 }
 
 function JoinCta({ extra, locale }: { extra: AboutExtraLocale; locale: string }) {
@@ -39,7 +67,8 @@ function JoinCta({ extra, locale }: { extra: AboutExtraLocale; locale: string })
     );
 }
 
-function TabPanel({ tab, extra, locale }: { tab: AboutTab; extra: AboutExtraLocale; locale: string }) {
+function TabPanel({ tab, tabKey, extra, locale }: { tab: AboutTab; tabKey: AboutTabKey; extra: AboutExtraLocale; locale: string }) {
+    const photos = getAboutPhotos(tabKey, locale);
     const chartMax = tab.chart ? Math.max(...tab.chart.items.map((i) => i.value)) : 1;
     return (
         <div>
@@ -59,17 +88,39 @@ function TabPanel({ tab, extra, locale }: { tab: AboutTab; extra: AboutExtraLoca
                 </div>
             )}
 
-            <div className="rounded-lg p-6 md:p-8 bg-white border border-red-100 shadow-sm mb-8 space-y-8">
-                {tab.sections.map((section) => (
-                    <section key={section.title}>
-                        <h3 className="text-xl font-bold text-gray-900 mb-3">{section.title}</h3>
-                        <div className="space-y-3 text-gray-700 leading-relaxed">
-                            {section.paragraphs.map((p, i) => (
-                                <p key={i}>{p}</p>
-                            ))}
+            <div className="rounded-lg p-6 md:p-8 bg-white border border-red-100 shadow-sm mb-8 space-y-10">
+                {tab.sections.map((section, index) => {
+                    const sectionPhotos = photos[index] ?? [];
+                    const text = (
+                        <section>
+                            <h3 className="text-xl font-bold text-gray-900 mb-3">{section.title}</h3>
+                            <div className="space-y-3 text-gray-700 leading-relaxed">
+                                {section.paragraphs.map((p, i) => (
+                                    <p key={i}>{p}</p>
+                                ))}
+                            </div>
+                        </section>
+                    );
+                    if (sectionPhotos.length === 0) return <div key={section.title}>{text}</div>;
+                    if (sectionPhotos.length === 1) {
+                        return (
+                            <div key={section.title} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center">
+                                <div className={index % 2 === 1 ? 'md:order-2' : ''}>{text}</div>
+                                <PhotoFigure photo={sectionPhotos[0]} label={extra.labels.photo} />
+                            </div>
+                        );
+                    }
+                    return (
+                        <div key={section.title}>
+                            {text}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+                                {sectionPhotos.map((ph) => (
+                                    <PhotoFigure key={ph.src} photo={ph} label={extra.labels.photo} />
+                                ))}
+                            </div>
                         </div>
-                    </section>
-                ))}
+                    );
+                })}
             </div>
 
             {tab.facts && (
@@ -265,7 +316,7 @@ export default function AboutPageClient() {
                                     {key === 'wosp' && (
                                         <WospExtras />
                                     )}
-                                    <TabPanel tab={content.tabContent[key]} extra={extra} locale={locale} />
+                                    <TabPanel tab={content.tabContent[key]} tabKey={key} extra={extra} locale={locale} />
                                     {key === 'wosp' && <WospFooter />}
                                 </>
                             )}

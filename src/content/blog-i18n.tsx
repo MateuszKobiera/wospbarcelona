@@ -8,7 +8,7 @@ import { newsPostsI18n } from '@/content/blog-news';
 
 function Final35InfoBox({ heading, items }: { heading: string; items: Array<[string, string]> }) {
     return (
-        <div className="rounded-lg p-4 md:p-6 shadow-lg bg-gradient-to-br from-red-600 via-pink-600 to-red-700">
+        <div className="rounded-lg p-4 md:p-6 shadow-lg bg-linear-to-br from-red-600 via-pink-600 to-red-700">
             <h3 className="text-xl font-bold mb-3 text-white">👶 {heading}</h3>
             <ul className="list-disc pl-6 space-y-2 text-white">
                 {items.map(([label, value]) => (
@@ -85,6 +85,8 @@ export type BlogPostI18n = {
     /** Optional image used for listing thumbnails (blog list, home page); falls back to coverImage. */
     thumbnailImage?: string;
     tags?: string[];
+    /** When true the article body is shown only after the visitor confirms to be 18+ (alcohol-related content). */
+    ageGate?: boolean;
     social?: {
         facebook?: string;
         instagram?: string;
@@ -649,7 +651,7 @@ const basePostsI18n: BlogPostI18n[] = [
                         body: (
                             <div className="space-y-3">
                                 <p>
-                                    Dziękujemy każdemu, kto przyszedł do <strong>Espacio 88</strong> 25 stycznia 2026 roku. To Wy tworzycie atmosferę Finału — Wasze uśmiechy, zaangażowanie w licytacje, chęć zabawy i wspólne "Światełko do nieba" sprawiają, że WOŚP ma sens.
+                                    Dziękujemy każdemu, kto przyszedł do <strong>Espacio 88</strong> 25 stycznia 2026 roku. To Wy tworzycie atmosferę Finału — Wasze uśmiechy, zaangażowanie w licytacje, chęć zabawy i wspólne &quot;Światełko do nieba&quot; sprawiają, że WOŚP ma sens.
                                 </p>
                                 <p>
                                     Dziękujemy za każdą wpłatę do puszki, każdy wylicytowany przedmiot i każdą chwilę spędzoną razem dla zdrowia polskich dzieci.
@@ -684,7 +686,7 @@ const basePostsI18n: BlogPostI18n[] = [
                     {
                         title: '💰 Zebrany wynik — 12 408 €!',
                         body: (
-                            <div className="bg-gradient-to-r from-red-50 via-pink-50 to-orange-50 rounded-xl p-6 md:p-8 border border-red-200 text-center shadow-sm">
+                            <div className="bg-linear-to-r from-red-50 via-pink-50 to-orange-50 rounded-xl p-6 md:p-8 border border-red-200 text-center shadow-sm">
                                 <div className="text-5xl mb-3">🎉</div>
                                 <h4 className="text-2xl md:text-3xl font-extrabold text-red-600 mb-2">12 408 €</h4>
                                 <p className="text-lg font-semibold text-gray-900 mb-2">
@@ -757,7 +759,7 @@ const basePostsI18n: BlogPostI18n[] = [
                         title: '🎉 Thank you to all participants',
                         body: (
                             <div className="space-y-3">
-                                <p>Thank you to everyone who came to <strong>Espacio 88</strong> on January 25, 2026. You create the atmosphere of the Finale — your smiles, enthusiasm for the auctions, willingness to have fun and the shared "Light to Heaven" moment make WOŚP meaningful.</p>
+                                <p>Thank you to everyone who came to <strong>Espacio 88</strong> on January 25, 2026. You create the atmosphere of the Finale — your smiles, enthusiasm for the auctions, willingness to have fun and the shared &quot;Light to Heaven&quot; moment make WOŚP meaningful.</p>
                                 <p>Thank you for every donation, every auctioned item and every moment spent together for the health of Polish children.</p>
                                 {(() => {
                                     const photos: string[] = [];
@@ -785,7 +787,7 @@ const basePostsI18n: BlogPostI18n[] = [
                     {
                         title: '💰 Total raised — 12,408 €!',
                         body: (
-                            <div className="bg-gradient-to-r from-red-50 via-pink-50 to-orange-50 rounded-xl p-6 md:p-8 border border-red-200 text-center shadow-sm">
+                            <div className="bg-linear-to-r from-red-50 via-pink-50 to-orange-50 rounded-xl p-6 md:p-8 border border-red-200 text-center shadow-sm">
                                 <div className="text-5xl mb-3">🎉</div>
                                 <h4 className="text-2xl md:text-3xl font-extrabold text-red-600 mb-2">12,408 €</h4>
                                 <p className="text-lg font-semibold text-gray-900 mb-2">
@@ -886,7 +888,7 @@ const basePostsI18n: BlogPostI18n[] = [
                     {
                         title: '💰 Total recaudado — ¡12.408 €!',
                         body: (
-                            <div className="bg-gradient-to-r from-red-50 via-pink-50 to-orange-50 rounded-xl p-6 md:p-8 border border-red-200 text-center shadow-sm">
+                            <div className="bg-linear-to-r from-red-50 via-pink-50 to-orange-50 rounded-xl p-6 md:p-8 border border-red-200 text-center shadow-sm">
                                 <div className="text-5xl mb-3">🎉</div>
                                 <h4 className="text-2xl md:text-3xl font-extrabold text-red-600 mb-2">12.408 €</h4>
                                 <p className="text-lg font-semibold text-gray-900 mb-2">
@@ -987,7 +989,7 @@ const basePostsI18n: BlogPostI18n[] = [
                     {
                         title: '💰 Total recaptat — 12.408 €!',
                         body: (
-                            <div className="bg-gradient-to-r from-red-50 via-pink-50 to-orange-50 rounded-xl p-6 md:p-8 border border-red-200 text-center shadow-sm">
+                            <div className="bg-linear-to-r from-red-50 via-pink-50 to-orange-50 rounded-xl p-6 md:p-8 border border-red-200 text-center shadow-sm">
                                 <div className="text-5xl mb-3">🎉</div>
                                 <h4 className="text-2xl md:text-3xl font-extrabold text-red-600 mb-2">12.408 €</h4>
                                 <p className="text-lg font-semibold text-gray-900 mb-2">
@@ -1033,7 +1035,7 @@ const basePostsI18n: BlogPostI18n[] = [
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Data:</strong> 25 stycznia 2026 (sobota)</li>
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Godziny:</strong> 11:00 - 20:00</li>
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Miejsce:</strong> Espacio 88 — Carrer de Pamplona 88, Sant Martí, Barcelona</li>
-                                        <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Cel:</strong> Choroby przewodu pokarmowego u dzieci – "Zdrowe brzuszki naszych dzieci"</li>
+                                        <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Cel:</strong> Choroby przewodu pokarmowego u dzieci – &quot;Zdrowe brzuszki naszych dzieci&quot;</li>
                                     </ul>
                                 </div>
                                 <p>Serdecznie zapraszamy na 34. Finał Wielkiej Orkiestry Świątecznej Pomocy w Barcelonie! To będzie wyjątkowy dzień pełen muzyki, warsztatów, licytacji, quizów i wspólnej zabawy. Razem zagramy dla zdrowych brzuszków polskich dzieci!</p>
@@ -1048,13 +1050,13 @@ const basePostsI18n: BlogPostI18n[] = [
 
                                 <div className="prose max-w-none">
                                     <h4 className="font-bold text-lg mb-3">🎨 Warsztaty dla dzieci</h4>
-                                    <p>W Kosmo HisPLano (Carrer d'Àlaba 52) od 11:00 do 16:00 czekają na najmłodszych kreatywne warsztaty! Dzieci będą mogły wziąć udział w zajęciach plastycznych, grach edukacyjnych i zabawach integracyjnych. To doskonała okazja, by połączyć naukę z rozrywką!</p>
+                                    <p>W Kosmo HisPLano (Carrer d&apos;Àlaba 52) od 11:00 do 16:00 czekają na najmłodszych kreatywne warsztaty! Dzieci będą mogły wziąć udział w zajęciach plastycznych, grach edukacyjnych i zabawach integracyjnych. To doskonała okazja, by połączyć naukę z rozrywką!</p>
 
                                     <h4 className="font-bold text-lg mb-3 mt-4">🎭 Atrakcje w Espacio 88</h4>
                                     <p>W głównej lokalizacji (Espacio 88) przygotowaliśmy mnóstwo atrakcji:</p>
                                     <ul className="list-disc pl-6 space-y-2">
                                         <li><strong>Licytacje charytatywne</strong> – wyjątkowe przedmioty i doświadczenia czekają na nowych właścicieli! Wszystkie zebrane środki przeznaczone zostaną na cel tegorocznego Finału.</li>
-                                        <li><strong>Quiz "Polacy vs Hiszpanie"</strong> – sprawdźcie swoją wiedzę w przyjaznej rywalizacji! Będzie zabawnie i edukacyjnie.</li>
+                                        <li><strong>Quiz &quot;Polacy vs Hiszpanie&quot;</strong> – sprawdźcie swoją wiedzę w przyjaznej rywalizacji! Będzie zabawnie i edukacyjnie.</li>
                                         <li><strong>Panel literacki</strong> – spotkanie z polskimi autorami mieszkającymi w Barcelonie, połączone z licytacją książek z autografami.</li>
                                         <li><strong>WOŚP-oliada</strong> – tradycyjne już konkursy i zabawy, które rozgrzeją atmosferę!</li>
                                         <li><strong>Bingo Muzyczne</strong> – zaśpiewajcie razem z nami! Dwa sety muzycznego bingo, gdzie zamiast liczb gramy hity!</li>
@@ -1078,7 +1080,7 @@ const basePostsI18n: BlogPostI18n[] = [
                                 <div className="bg-white rounded-lg p-4 border border-gray-200">
                                     <h4 className="font-bold text-lg mb-3">📋 Program wydarzenia:</h4>
                                     <ul className="space-y-2 text-sm">
-                                        <li><strong>11:00-16:00</strong> | Warsztaty dla dzieci (Kosmo HisPLano - Carrer d'Àlaba 52)</li>
+                                        <li><strong>11:00-16:00</strong> | Warsztaty dla dzieci (Kosmo HisPLano - Carrer d&apos;Àlaba 52)</li>
                                         <li><strong>12:00</strong> | Otwarcie sali (Espacio 88)</li>
                                         <li><strong>12:30</strong> | Uroczyste rozpoczęcie</li>
                                         <li><strong>13:00</strong> | Licytacje</li>
@@ -1120,7 +1122,7 @@ const basePostsI18n: BlogPostI18n[] = [
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Date:</strong> January 25, 2026 (Saturday)</li>
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Time:</strong> 11:00 - 20:00</li>
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Location:</strong> Espacio 88 — Carrer de Pamplona 88, Sant Martí, Barcelona</li>
-                                        <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Goal:</strong> Digestive tract diseases in children – "Healthy tummies for our children"</li>
+                                        <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Goal:</strong> Digestive tract diseases in children – &quot;Healthy tummies for our children&quot;</li>
                                     </ul>
                                 </div>
                                 <p>We cordially invite you to the 34th Finale of the Great Orchestra of Christmas Charity in Barcelona! It will be a special day full of music, workshops, auctions, quizzes and fun together. Together we will play for healthy tummies of Polish children!</p>
@@ -1134,25 +1136,25 @@ const basePostsI18n: BlogPostI18n[] = [
                                 <Image src="/images/plakaty/EN-Ogolny-2026.png" alt="Poster of the 34th WOŚP Finale in Barcelona" width={1200} height={1600} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto rounded-lg shadow-md" priority={false} />
 
                                 <div className="prose max-w-none">
-                                    <h4 className="font-bold text-lg mb-3">🎨 Children's Workshops</h4>
-                                    <p>At Kosmo HisPLano (Carrer d'Àlaba 52) from 11:00 to 16:00, creative workshops await the youngest! Children will be able to participate in art activities, educational games and integration activities. It's a perfect opportunity to combine learning with fun!</p>
+                                    <h4 className="font-bold text-lg mb-3">🎨 Children&apos;s Workshops</h4>
+                                    <p>At Kosmo HisPLano (Carrer d&apos;Àlaba 52) from 11:00 to 16:00, creative workshops await the youngest! Children will be able to participate in art activities, educational games and integration activities. It&apos;s a perfect opportunity to combine learning with fun!</p>
 
                                     <h4 className="font-bold text-lg mb-3 mt-4">🎭 Attractions at Espacio 88</h4>
                                     <p>At the main location (Espacio 88) we have prepared plenty of attractions:</p>
                                     <ul className="list-disc pl-6 space-y-2">
-                                        <li><strong>Charity auctions</strong> – unique items and experiences are waiting for new owners! All collected funds will be allocated to this year's Finale goal.</li>
-                                        <li><strong>Quiz "Poles vs Spaniards"</strong> – test your knowledge in a friendly competition! It will be fun and educational.</li>
+                                        <li><strong>Charity auctions</strong> – unique items and experiences are waiting for new owners! All collected funds will be allocated to this year&apos;s Finale goal.</li>
+                                        <li><strong>Quiz &quot;Poles vs Spaniards&quot;</strong> – test your knowledge in a friendly competition! It will be fun and educational.</li>
                                         <li><strong>Literary panel</strong> – meeting with Polish authors living in Barcelona, combined with an auction of autographed books.</li>
                                         <li><strong>WOŚP-oliada</strong> – traditional competitions and games that will heat up the atmosphere!</li>
                                         <li><strong>Music Bingo</strong> – sing along with us! Two sets of music bingo, where instead of numbers we play hits!</li>
-                                        <li><strong>Birthday cake</strong> – together we celebrate WOŚP's 34th birthday!</li>
+                                        <li><strong>Birthday cake</strong> – together we celebrate WOŚP&apos;s 34th birthday!</li>
                                     </ul>
 
                                     <h4 className="font-bold text-lg mb-3 mt-4">💫 Light to the Sky</h4>
                                     <p>At 20:00 we will end the day with the traditional Light to the Sky – a magical moment when we all light up together to show that good always wins!</p>
 
                                     <h4 className="font-bold text-lg mb-3 mt-4">🍕 Food and Drinks</h4>
-                                    <p>Throughout the day, snacks, drinks and hot meals will be available. We'll make sure no one goes hungry!</p>
+                                    <p>Throughout the day, snacks, drinks and hot meals will be available. We&apos;ll make sure no one goes hungry!</p>
                                 </div>
                             </div>
                         ),
@@ -1165,7 +1167,7 @@ const basePostsI18n: BlogPostI18n[] = [
                                 <div className="bg-white rounded-lg p-4 border border-gray-200">
                                     <h4 className="font-bold text-lg mb-3">📋 Event program:</h4>
                                     <ul className="space-y-2 text-sm">
-                                        <li><strong>11:00-16:00</strong> | Children's workshops (Kosmo HisPLano - Carrer d'Àlaba 52)</li>
+                                        <li><strong>11:00-16:00</strong> | Children&apos;s workshops (Kosmo HisPLano - Carrer d&apos;Àlaba 52)</li>
                                         <li><strong>12:00</strong> | Hall opening (Espacio 88)</li>
                                         <li><strong>12:30</strong> | Grand opening</li>
                                         <li><strong>13:00</strong> | Auctions</li>
@@ -1207,7 +1209,7 @@ const basePostsI18n: BlogPostI18n[] = [
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Fecha:</strong> 25 de enero de 2026 (sábado)</li>
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Horario:</strong> 11:00 - 20:00</li>
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Lugar:</strong> Espacio 88 — Carrer de Pamplona 88, Sant Martí, Barcelona</li>
-                                        <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Objetivo:</strong> Enfermedades del tracto digestivo en niños – "Barrigas sanas para nuestros niños"</li>
+                                        <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Objetivo:</strong> Enfermedades del tracto digestivo en niños – &quot;Barrigas sanas para nuestros niños&quot;</li>
                                     </ul>
                                 </div>
                                 <p>¡Te invitamos cordialmente al 34º Final de la Gran Orquesta de la Caridad Navideña en Barcelona! Será un día especial lleno de música, talleres, subastas, quizzes y diversión juntos. ¡Juntos jugaremos por las barrigas sanas de los niños polacos!</p>
@@ -1222,13 +1224,13 @@ const basePostsI18n: BlogPostI18n[] = [
 
                                 <div className="prose max-w-none">
                                     <h4 className="font-bold text-lg mb-3">🎨 Talleres para niños</h4>
-                                    <p>En Kosmo HisPLano (Carrer d'Àlaba 52) de 11:00 a 16:00, ¡talleres creativos esperan a los más pequeños! Los niños podrán participar en actividades artísticas, juegos educativos y actividades de integración. ¡Es una oportunidad perfecta para combinar el aprendizaje con la diversión!</p>
+                                    <p>En Kosmo HisPLano (Carrer d&apos;Àlaba 52) de 11:00 a 16:00, ¡talleres creativos esperan a los más pequeños! Los niños podrán participar en actividades artísticas, juegos educativos y actividades de integración. ¡Es una oportunidad perfecta para combinar el aprendizaje con la diversión!</p>
 
                                     <h4 className="font-bold text-lg mb-3 mt-4">🎭 Atracciones en Espacio 88</h4>
                                     <p>En la ubicación principal (Espacio 88) hemos preparado muchas atracciones:</p>
                                     <ul className="list-disc pl-6 space-y-2">
                                         <li><strong>Subastas benéficas</strong> – ¡artículos y experiencias únicas esperan nuevos dueños! Todos los fondos recaudados se destinarán al objetivo del Final de este año.</li>
-                                        <li><strong>Quiz "Polacos vs Españoles"</strong> – ¡pon a prueba tus conocimientos en una competencia amistosa! Será divertido y educativo.</li>
+                                        <li><strong>Quiz &quot;Polacos vs Españoles&quot;</strong> – ¡pon a prueba tus conocimientos en una competencia amistosa! Será divertido y educativo.</li>
                                         <li><strong>Panel literario</strong> – encuentro con autores polacos que viven en Barcelona, combinado con una subasta de libros autografiados.</li>
                                         <li><strong>WOŚP-oliada</strong> – ¡competiciones y juegos tradicionales que calentarán el ambiente!</li>
                                         <li><strong>Bingo Musical</strong> – ¡canta con nosotros! Dos sets de bingo musical, donde en lugar de números jugamos con éxitos musicales.</li>
@@ -1252,7 +1254,7 @@ const basePostsI18n: BlogPostI18n[] = [
                                 <div className="bg-white rounded-lg p-4 border border-gray-200">
                                     <h4 className="font-bold text-lg mb-3">📋 Programa del evento:</h4>
                                     <ul className="space-y-2 text-sm">
-                                        <li><strong>11:00-16:00</strong> | Talleres para niños (Kosmo HisPLano - Carrer d'Àlaba 52)</li>
+                                        <li><strong>11:00-16:00</strong> | Talleres para niños (Kosmo HisPLano - Carrer d&apos;Àlaba 52)</li>
                                         <li><strong>12:00</strong> | Apertura de sala (Espacio 88)</li>
                                         <li><strong>12:30</strong> | Inauguración solemne</li>
                                         <li><strong>13:00</strong> | Subastas</li>
@@ -1294,7 +1296,7 @@ const basePostsI18n: BlogPostI18n[] = [
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Data:</strong> 25 de gener de 2026 (dissabte)</li>
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Horari:</strong> 11:00 - 20:00</li>
                                         <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Lloc:</strong> Espacio 88 — Carrer de Pamplona 88, Sant Martí, Barcelona</li>
-                                        <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Objectiu:</strong> Malalties del tracte digestiu en nens – "Panxes sanes per als nostres nens"</li>
+                                        <li style={{ color: '#ffffff' }}><strong style={{ color: '#ffffff' }}>Objectiu:</strong> Malalties del tracte digestiu en nens – &quot;Panxes sanes per als nostres nens&quot;</li>
                                     </ul>
                                 </div>
                                 <p>Us convidem cordialment al 34è Final de la Gran Orquestra de la Caritat Nadalenca a Barcelona! Serà un dia especial ple de música, tallers, subhastes, quizzes i diversió junts. Junts jugarem per les panxes sanes dels nens polonesos!</p>
@@ -1309,17 +1311,17 @@ const basePostsI18n: BlogPostI18n[] = [
 
                                 <div className="prose max-w-none">
                                     <h4 className="font-bold text-lg mb-3">🎨 Tallers per a nens</h4>
-                                    <p>A Kosmo HisPLano (Carrer d'Àlaba 52) d'11:00 a 16:00, tallers creatius esperen els més petits! Els nens podran participar en activitats artístiques, jocs educatius i activitats d'integració. És una oportunitat perfecta per combinar l'aprenentatge amb la diversió!</p>
+                                    <p>A Kosmo HisPLano (Carrer d&apos;Àlaba 52) d&apos;11:00 a 16:00, tallers creatius esperen els més petits! Els nens podran participar en activitats artístiques, jocs educatius i activitats d&apos;integració. És una oportunitat perfecta per combinar l&apos;aprenentatge amb la diversió!</p>
 
                                     <h4 className="font-bold text-lg mb-3 mt-4">🎭 Atraccions a Espacio 88</h4>
                                     <p>A la ubicació principal (Espacio 88) hem preparat moltes atraccions:</p>
                                     <ul className="list-disc pl-6 space-y-2">
-                                        <li><strong>Subhastes benèfiques</strong> – articles i experiències úniques esperen nous propietaris! Tots els fons recaptats es destinaran a l'objectiu del Final d'aquest any.</li>
-                                        <li><strong>Quiz "Polonesos vs Espanyols"</strong> – posa a prova els teus coneixements en una competència amistosa! Serà divertit i educatiu.</li>
+                                        <li><strong>Subhastes benèfiques</strong> – articles i experiències úniques esperen nous propietaris! Tots els fons recaptats es destinaran a l&apos;objectiu del Final d&apos;aquest any.</li>
+                                        <li><strong>Quiz &quot;Polonesos vs Espanyols&quot;</strong> – posa a prova els teus coneixements en una competència amistosa! Serà divertit i educatiu.</li>
                                         <li><strong>Panell literari</strong> – trobada amb autors polonesos que viuen a Barcelona, combinada amb una subhasta de llibres autografiats.</li>
-                                        <li><strong>WOŚP-oliada</strong> – competicions i jocs tradicionals que escalfaran l'ambient!</li>
+                                        <li><strong>WOŚP-oliada</strong> – competicions i jocs tradicionals que escalfaran l&apos;ambient!</li>
                                         <li><strong>Bingo Musical</strong> – canta amb nosaltres! Dos sets de bingo musical, on en lloc de números juguem amb èxits musicals.</li>
-                                        <li><strong>Pastís d'aniversari</strong> – junts celebrem el 34è aniversari de WOŚP!</li>
+                                        <li><strong>Pastís d&apos;aniversari</strong> – junts celebrem el 34è aniversari de WOŚP!</li>
                                     </ul>
 
                                     <h4 className="font-bold text-lg mb-3 mt-4">💫 Llum al Cel</h4>
@@ -1337,9 +1339,9 @@ const basePostsI18n: BlogPostI18n[] = [
                             <div className="space-y-4">
                                 <Image src="/images/plakaty/CAT-Harmonogram-2026.png" alt="Programa del 34è Final de WOŚP a Barcelona" width={1200} height={1600} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto rounded-lg shadow-md" priority={false} />
                                 <div className="bg-white rounded-lg p-4 border border-gray-200">
-                                    <h4 className="font-bold text-lg mb-3">📋 Programa de l'esdeveniment:</h4>
+                                    <h4 className="font-bold text-lg mb-3">📋 Programa de l&apos;esdeveniment:</h4>
                                     <ul className="space-y-2 text-sm">
-                                        <li><strong>11:00-16:00</strong> | Tallers per a nens (Kosmo HisPLano - Carrer d'Àlaba 52)</li>
+                                        <li><strong>11:00-16:00</strong> | Tallers per a nens (Kosmo HisPLano - Carrer d&apos;Àlaba 52)</li>
                                         <li><strong>12:00</strong> | Obertura de sala (Espacio 88)</li>
                                         <li><strong>12:30</strong> | Inauguració solemne</li>
                                         <li><strong>13:00</strong> | Subhastes</li>
@@ -1492,7 +1494,7 @@ const basePostsI18n: BlogPostI18n[] = [
                                 <div className="rounded-lg bg-red-50 border border-red-100 p-4 md:p-6 text-gray-900">
                                     <ul className="list-disc pl-6 space-y-1">
                                         <li><strong>The 33rd WOŚP Finale in Barcelona</strong> was an extremely successful event, full of music, emotions and a shared desire to help.</li>
-                                        <li>So far, <strong>€9,516.91</strong> has been raised from product sales during the finale, accompanying events and completed auctions, but it's not over yet.</li>
+                                        <li>So far, <strong>€9,516.91</strong> has been raised from product sales during the finale, accompanying events and completed auctions, but it&apos;s not over yet.</li>
                                         <li><a href="https://allegro.pl/uzytkownik/Barcelona_WOSP/wyjatkowe-chwile-301130" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted">Allegro auctions</a> are still ongoing until <strong>February 10</strong>, and their current result is already over <strong>€3,000</strong>.</li>
                                         <li>Thank you all for your support and we invite you to continue participating in the auctions to increase this amazing amount even more!</li>
                                     </ul>
@@ -1533,19 +1535,19 @@ const basePostsI18n: BlogPostI18n[] = [
                         body: (
                             <div className="space-y-2">
                                 <Image src="/images/blog/33-final/DSCF7189.jpg" alt="Auction of Daria Stróżyk's painting" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
-                                <div className="text-xs text-gray-500">Auction of Daria Stróżyk's painting. Krzysztof Monastyrski on the left. Aneta Grabowska on the right. Volunteer Dominika in the middle. Photos: Hela Staniszewska</div>
+                                <div className="text-xs text-gray-500">Auction of Daria Stróżyk&apos;s painting. Krzysztof Monastyrski on the left. Aneta Grabowska on the right. Volunteer Dominika in the middle. Photos: Hela Staniszewska</div>
                             </div>
                         ),
                     },
                     {
                         title: 'Auctions and great emotions',
-                        body: (<p>During the Finale, four auction sessions took place, which enjoyed great interest. At the auctions, you could win unique works of art, WOŚP gadgets, service vouchers and souvenirs with autographs of famous personalities. The auction of Jakub Rajchelt's golden heart, which was auctioned for a record sum, aroused the greatest emotions! Equally exciting was the auction of the book and simultaneously the auction host Krzysztof Monastyrski, which provided a lot of emotions and sparked a fierce battle for the highest bid!</p>),
+                        body: (<p>During the Finale, four auction sessions took place, which enjoyed great interest. At the auctions, you could win unique works of art, WOŚP gadgets, service vouchers and souvenirs with autographs of famous personalities. The auction of Jakub Rajchelt&apos;s golden heart, which was auctioned for a record sum, aroused the greatest emotions! Equally exciting was the auction of the book and simultaneously the auction host Krzysztof Monastyrski, which provided a lot of emotions and sparked a fierce battle for the highest bid!</p>),
                     },
                     {
                         body: (
                             <div className="space-y-2">
                                 <Image src="/images/blog/33-final/DSCF7368.jpg" alt="MiniPL children's animations" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
-                                <div className="text-xs text-gray-500">MiniPL children's animations. Photos: Hela Staniszewska</div>
+                                <div className="text-xs text-gray-500">MiniPL children&apos;s animations. Photos: Hela Staniszewska</div>
                             </div>
                         ),
                     },
@@ -1553,11 +1555,11 @@ const basePostsI18n: BlogPostI18n[] = [
                         title: 'Attractions for everyone',
                         body: (
                             <div className="space-y-3">
-                                <p>In the bright hall, you could admire an art exhibition, from which works went to auction. There was also a culinary zone where you could try homemade pierogi, grilled sausage, bread with lard and delicious Polish cakes. This year the pierogi didn't run out and thanks to the hard work of our volunteers, there was food until the very end!</p>
+                                <p>In the bright hall, you could admire an art exhibition, from which works went to auction. There was also a culinary zone where you could try homemade pierogi, grilled sausage, bread with lard and delicious Polish cakes. This year the pierogi didn&apos;t run out and thanks to the hard work of our volunteers, there was food until the very end!</p>
                                 <Image src="/images/blog/33-final/DSCF7339.jpg" alt="Delicious by Bea stand" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
                                 <div className="text-xs text-gray-500">Delicious by Bea stand. Photos: Hela Staniszewska</div>
                                 <p>Additionally, our wonderful sponsor <strong>Delicious by Bea</strong> sold out all her baked goods! We are extremely grateful for her support and for the contribution of all sponsors, thanks to whom this event could take place.</p>
-                                <p>For the youngest, face painting, WOŚP logo tattoos, and even bracelet making were prepared, and we are very happy that our volunteers' stand enjoyed great interest!</p>
+                                <p>For the youngest, face painting, WOŚP logo tattoos, and even bracelet making were prepared, and we are very happy that our volunteers&apos; stand enjoyed great interest!</p>
                                 <Image src="/images/blog/33-final/DSCF7205.jpg" alt="Volunteers Marcin, Mateusz, Patrycja" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
                                 <div className="text-xs text-gray-500">Volunteers Marcin, Mateusz, Patrycja. Photos: Hela Staniszewska</div>
                             </div>
@@ -1565,7 +1567,7 @@ const basePostsI18n: BlogPostI18n[] = [
                     },
                     {
                         title: 'Atmospheric bar and Polish flavors',
-                        body: (<p>In the bar area, you could try Polish craft beers, mulled wine, wines and juices. Collector's WOŚP mugs were also available, which many participants took as souvenirs.</p>),
+                        body: (<p>In the bar area, you could try Polish craft beers, mulled wine, wines and juices. Collector&apos;s WOŚP mugs were also available, which many participants took as souvenirs.</p>),
                     },
                     {
                         title: 'Light to the sky',
@@ -1576,7 +1578,7 @@ const basePostsI18n: BlogPostI18n[] = [
                     },
                     {
                         title: 'Amount raised',
-                        body: (<p>So far, during the 33rd WOŚP Finale in Barcelona and accompanying events and auctions, <strong>€9,516.91</strong> has been raised, but it's not over yet! Allegro auctions are still ongoing until <strong>February 10</strong>. Already, thanks to online auctions, over <strong>€3,000</strong> has been raised, and the amount keeps growing!</p>),
+                        body: (<p>So far, during the 33rd WOŚP Finale in Barcelona and accompanying events and auctions, <strong>€9,516.91</strong> has been raised, but it&apos;s not over yet! Allegro auctions are still ongoing until <strong>February 10</strong>. Already, thanks to online auctions, over <strong>€3,000</strong> has been raised, and the amount keeps growing!</p>),
                     },
                     {
                         title: 'Allegro Auctions',
@@ -1709,13 +1711,13 @@ const basePostsI18n: BlogPostI18n[] = [
                             <div className="space-y-4">
                                 <div className="rounded-lg bg-red-50 border border-red-100 p-4 md:p-6 text-gray-900">
                                     <ul className="list-disc pl-6 space-y-1">
-                                        <li><strong>La 33a Final de WOŚP a Barcelona</strong> va ser un esdeveniment extremadament reeixit, ple de música, emocions i un desig compartit d'ajudar.</li>
-                                        <li>Fins ara s'han recaptat <strong>9.516,91 euros</strong> de la venda de productes durant la final, esdeveniments acompanyants i subhastes completades, però això encara no ha acabat.</li>
+                                        <li><strong>La 33a Final de WOŚP a Barcelona</strong> va ser un esdeveniment extremadament reeixit, ple de música, emocions i un desig compartit d&apos;ajudar.</li>
+                                        <li>Fins ara s&apos;han recaptat <strong>9.516,91 euros</strong> de la venda de productes durant la final, esdeveniments acompanyants i subhastes completades, però això encara no ha acabat.</li>
                                         <li>Les <a href="https://allegro.pl/uzytkownik/Barcelona_WOSP/wyjatkowe-chwile-301130" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted">subhastes a Allegro</a> continuen fins al <strong>10 de febrer</strong>, i el seu resultat actual ja supera els <strong>3.000 euros</strong>.</li>
                                         <li>Gràcies a tots pel vostre suport i us convidem a continuar participant a les subhastes per augmentar encara més aquesta quantitat increïble!</li>
                                     </ul>
                                 </div>
-                                <p>El 26 de gener de 2025 es va celebrar a Barcelona la 33a Final de la Gran Orquestra de la Caritat Nadalenca. A Nau Bostik, des del matí fins a la nit, palpitava energia positiva, música i un desig compartit d'ajudar. Va ser un dia ple d'emocions, atraccions increïbles i moments inoblidables que sens dubte romandran a la nostra memòria durant molt de temps.</p>
+                                <p>El 26 de gener de 2025 es va celebrar a Barcelona la 33a Final de la Gran Orquestra de la Caritat Nadalenca. A Nau Bostik, des del matí fins a la nit, palpitava energia positiva, música i un desig compartit d&apos;ajudar. Va ser un dia ple d&apos;emocions, atraccions increïbles i moments inoblidables que sens dubte romandran a la nostra memòria durant molt de temps.</p>
                                 <Image src="/images/blog/33-final/DSCF7250.jpg" alt="Guardiola WOŚP i cartell espanyol de WOŚP" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
                                 <div className="text-xs text-gray-500">Guardiola de la 33a Final de WOŚP i cartell espanyol de WOŚP. Fotos: Hela Staniszewska</div>
                             </div>
@@ -1725,7 +1727,7 @@ const basePostsI18n: BlogPostI18n[] = [
                         title: 'Inici de la Final',
                         body: (
                             <div className="space-y-3">
-                                <p>Ja a les 10:30, els primers participants van començar a reunir-se a Nau Bostik, on els esperava una gran quantitat d'atraccions. L'obertura oficial de l'esdeveniment va donar la benvinguda a nombrosos voluntaris, patrocinadors i tots aquells que van venir a donar suport a la noble causa.</p>
+                                <p>Ja a les 10:30, els primers participants van començar a reunir-se a Nau Bostik, on els esperava una gran quantitat d&apos;atraccions. L&apos;obertura oficial de l&apos;esdeveniment va donar la benvinguda a nombrosos voluntaris, patrocinadors i tots aquells que van venir a donar suport a la noble causa.</p>
                                 <Image src="/images/blog/33-final/DSCF7186.jpg" alt="Marcin Bury a l'escenari de Nau Bostik" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
                                 <div className="text-xs text-gray-500">Marcin Bury. Fotos: Hela Staniszewska</div>
                             </div>
@@ -1735,13 +1737,13 @@ const basePostsI18n: BlogPostI18n[] = [
                         title: 'Emocions musicals a l\'escenari',
                         body: (
                             <div className="space-y-3">
-                                <p>Els concerts celebrats a la sala fosca van atreure multituds. A l'escenari van aparèixer:</p>
+                                <p>Els concerts celebrats a la sala fosca van atreure multituds. A l&apos;escenari van aparèixer:</p>
                                 <ul className="list-disc pl-6 space-y-1">
                                     <li>ANULKA & DIRTY SPOONS (11:00) – sons energètics per començar el dia,</li>
                                     <li>MARCIN BURY (12:30) – sons atmosfèrics i vibracions acústiques,</li>
                                     <li>GUIMERA BLUES & THE SUGAR BOYS (14:00) – ritmes de blues que van posar els participants de molt bon humor,</li>
                                     <li>JUSTYNA & JAIME (16:30) – el duo va delectar amb les seves interpretacions de cançons conegudes,</li>
-                                    <li>EYE OF THE STORM (18:15) – sons de rock van tancar la part musical de l'esdeveniment amb gran entusiasme del públic.</li>
+                                    <li>EYE OF THE STORM (18:15) – sons de rock van tancar la part musical de l&apos;esdeveniment amb gran entusiasme del públic.</li>
                                 </ul>
                                 <Image src="/images/blog/33-final/DSCF7339.jpg" alt="Escenari i públic durant els concerts de WOŚP" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
                             </div>
@@ -1751,13 +1753,13 @@ const basePostsI18n: BlogPostI18n[] = [
                         body: (
                             <div className="space-y-2">
                                 <Image src="/images/blog/33-final/DSCF7189.jpg" alt="Subhasta del quadre de Daria Stróżyk" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
-                                <div className="text-xs text-gray-500">Subhasta del quadre de Daria Stróżyk. Krzysztof Monastyrski a l'esquerra. Aneta Grabowska a la dreta. Voluntària Dominika al centre. Fotos: Hela Staniszewska</div>
+                                <div className="text-xs text-gray-500">Subhasta del quadre de Daria Stróżyk. Krzysztof Monastyrski a l&apos;esquerra. Aneta Grabowska a la dreta. Voluntària Dominika al centre. Fotos: Hela Staniszewska</div>
                             </div>
                         ),
                     },
                     {
                         title: 'Subhastes i grans emocions',
-                        body: (<p>Durant la Final es van celebrar quatre sessions de subhastes que van gaudir de gran interès. A les subhastes es podien aconseguir obres d'art úniques, articles de WOŚP, vals de serveis i records amb autògrafs de personalitats famoses. La subhasta del cor daurat de Jakub Rajchelt, que es va subhastar per una suma rècord, va despertar les majors emocions! Igualment emocionant va ser la subhasta del llibre i simultàniament del presentador de la subhasta Krzysztof Monastyrski, que va proporcionar moltes emocions i va provocar una ferotge batalla per l'oferta més alta.</p>),
+                        body: (<p>Durant la Final es van celebrar quatre sessions de subhastes que van gaudir de gran interès. A les subhastes es podien aconseguir obres d&apos;art úniques, articles de WOŚP, vals de serveis i records amb autògrafs de personalitats famoses. La subhasta del cor daurat de Jakub Rajchelt, que es va subhastar per una suma rècord, va despertar les majors emocions! Igualment emocionant va ser la subhasta del llibre i simultàniament del presentador de la subhasta Krzysztof Monastyrski, que va proporcionar moltes emocions i va provocar una ferotge batalla per l&apos;oferta més alta.</p>),
                     },
                     {
                         body: (
@@ -1771,11 +1773,11 @@ const basePostsI18n: BlogPostI18n[] = [
                         title: 'Atraccions per a tothom',
                         body: (
                             <div className="space-y-3">
-                                <p>A la sala lluminosa es podia admirar una exposició d'art, les obres de la qual van anar a subhasta. També hi havia una zona culinària on es podien provar pierogi casolans, salsitxes a la graella, pa amb llard i deliciosos pastissos polonesos. Aquest any els pierogi no es van acabar i gràcies al dur treball dels nostres voluntaris, hi va haver menjar fins al final!</p>
+                                <p>A la sala lluminosa es podia admirar una exposició d&apos;art, les obres de la qual van anar a subhasta. També hi havia una zona culinària on es podien provar pierogi casolans, salsitxes a la graella, pa amb llard i deliciosos pastissos polonesos. Aquest any els pierogi no es van acabar i gràcies al dur treball dels nostres voluntaris, hi va haver menjar fins al final!</p>
                                 <Image src="/images/blog/33-final/DSCF7339.jpg" alt="Stand de Delicious by Bea" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
                                 <div className="text-xs text-gray-500">Stand de Delicious by Bea. Fotos: Hela Staniszewska</div>
                                 <p>A més, la nostra meravellosa patrocinadora <strong>Delicious by Bea</strong> va vendre tots els seus productes de forn. Estem molt agraïts pel seu suport i per la contribució de tots els patrocinadors, gràcies als quals aquest esdeveniment va poder realitzar-se.</p>
-                                <p>Per als més petits es va preparar pintura facial, tatuatges amb el logo de WOŚP i fins i tot fabricació de polseres, i estem molt contents que l'stand de les nostres voluntàries gaudís de gran interès!</p>
+                                <p>Per als més petits es va preparar pintura facial, tatuatges amb el logo de WOŚP i fins i tot fabricació de polseres, i estem molt contents que l&apos;stand de les nostres voluntàries gaudís de gran interès!</p>
                                 <Image src="/images/blog/33-final/DSCF7205.jpg" alt="Voluntaris Marcin, Mateusz, Patrycja" width={1600} height={1067} sizes="(max-width: 768px) 100vw, 768px" className="w-full h-auto" priority={false} />
                                 <div className="text-xs text-gray-500">Voluntaris Marcin, Mateusz, Patrycja. Fotos: Hela Staniszewska</div>
                             </div>
@@ -1787,25 +1789,25 @@ const basePostsI18n: BlogPostI18n[] = [
                     },
                     {
                         title: 'Llum al cel',
-                        body: (<p>El moment culminant de l'esdeveniment va ser la tradicional <strong>Llum al Cel</strong> a les 19:30. Centenars de participants es van reunir per enviar junts llums simbòliques al cel, que van il·luminar el cel de Barcelona. Va ser un moment ple d'emoció i alegria.</p>),
+                        body: (<p>El moment culminant de l&apos;esdeveniment va ser la tradicional <strong>Llum al Cel</strong> a les 19:30. Centenars de participants es van reunir per enviar junts llums simbòliques al cel, que van il·luminar el cel de Barcelona. Va ser un moment ple d&apos;emoció i alegria.</p>),
                     },
                     {
-                        body: (<p>La Final va acabar a les 20:00, però les emocions i l'energia positiva van romandre durant molt de temps. Tots els ingressos de l'esdeveniment es van destinar a donar suport a l'<strong>oncologia i hematologia pediàtrica</strong>.</p>),
+                        body: (<p>La Final va acabar a les 20:00, però les emocions i l&apos;energia positiva van romandre durant molt de temps. Tots els ingressos de l&apos;esdeveniment es van destinar a donar suport a l&apos;<strong>oncologia i hematologia pediàtrica</strong>.</p>),
                     },
                     {
                         title: 'Quantitat recaptada',
-                        body: (<p>Fins ara, durant la 33a Final de WOŚP a Barcelona i els esdeveniments i subhastes acompanyants, s'han recaptat <strong>9.516,91 euros</strong>, però això encara no ha acabat! Les subhastes d'Allegro continuen fins al <strong>10 de febrer</strong>. Ja, gràcies a les subhastes online, s'han recaptat més de <strong>3.000 euros</strong>, i la quantitat segueix creixent!</p>),
+                        body: (<p>Fins ara, durant la 33a Final de WOŚP a Barcelona i els esdeveniments i subhastes acompanyants, s&apos;han recaptat <strong>9.516,91 euros</strong>, però això encara no ha acabat! Les subhastes d&apos;Allegro continuen fins al <strong>10 de febrer</strong>. Ja, gràcies a les subhastes online, s&apos;han recaptat més de <strong>3.000 euros</strong>, i la quantitat segueix creixent!</p>),
                     },
                     {
                         title: 'Subhastes Allegro',
                         body: (
                             <div className="space-y-3">
-                                <p>A les subhastes pots trobar molts articles interessants, com <strong>articles de WOŚP</strong>, cursos d'idiomes, sessions de fotos i fins i tot un viatge a Montserrat i per Barcelona.</p>
+                                <p>A les subhastes pots trobar molts articles interessants, com <strong>articles de WOŚP</strong>, cursos d&apos;idiomes, sessions de fotos i fins i tot un viatge a Montserrat i per Barcelona.</p>
                             </div>
                         ),
                     },
                     {
-                        body: (<><p>Gràcies a tots els participants, voluntaris, artistes i patrocinadors que van donar suport a aquest meravellós esdeveniment. Junts vam demostrar que el poder del bé no coneix fronteres!</p><p>Ens veiem l'any que ve a la 34a Final de WOŚP a Barcelona! ❤️</p></>),
+                        body: (<><p>Gràcies a tots els participants, voluntaris, artistes i patrocinadors que van donar suport a aquest meravellós esdeveniment. Junts vam demostrar que el poder del bé no coneix fronteres!</p><p>Ens veiem l&apos;any que ve a la 34a Final de WOŚP a Barcelona! ❤️</p></>),
                     },
                 ],
             },
@@ -3610,11 +3612,27 @@ const basePostsI18n: BlogPostI18n[] = [
 ];
 
 // Helper function to get post by slug and locale
-// All posts, newest first
-export const blogPostsI18n: BlogPostI18n[] = [...basePostsI18n, ...newsPostsI18n].sort((a, b) => b.date.localeCompare(a.date));
+/**
+ * Scheduled publishing: a post whose `date` is in the future (Barcelona time) is hidden everywhere
+ * (listings, home, search, related posts, detail page = 404) until that day arrives.
+ * The site is rebuilt daily just after midnight (see .github/workflows/daily-rebuild.yml), so posts go live automatically.
+ */
+function todayInBarcelona(): string {
+    // NEWS_PREVIEW_DATE=YYYY-MM-DD (server env) lets you preview scheduled posts locally.
+    if (process.env.NEWS_PREVIEW_DATE) return process.env.NEWS_PREVIEW_DATE;
+    return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
+}
+
+const allPostsSorted: BlogPostI18n[] = [...basePostsI18n, ...newsPostsI18n].sort((a, b) => b.date.localeCompare(a.date));
+
+/** All published posts, newest first. Evaluated on every call so a long-lived server instance also picks up the new day. */
+export function getPublishedPosts(): BlogPostI18n[] {
+    const today = todayInBarcelona();
+    return allPostsSorted.filter((p) => p.date <= today);
+}
 
 export function getPostBySlugAndLocale(slug: string, locale: string) {
-    const post = blogPostsI18n.find((p) => p.slug === slug);
+    const post = getPublishedPosts().find((p) => p.slug === slug);
     if (!post) return null;
 
     const localeKey = locale as keyof typeof post.content;
@@ -3625,6 +3643,7 @@ export function getPostBySlugAndLocale(slug: string, locale: string) {
         date: post.date,
         coverImage: post.coverImage,
         tags: post.tags,
+        ageGate: post.ageGate,
         social: post.social,
         sourceUrl: post.sourceUrl,
         title: content.title,
@@ -3635,7 +3654,7 @@ export function getPostBySlugAndLocale(slug: string, locale: string) {
 
 // Get all posts for a locale
 export function getAllPostsForLocale(locale: string) {
-    return blogPostsI18n.map((post) => {
+    return getPublishedPosts().map((post) => {
         const localeKey = locale as keyof typeof post.content;
         const content = post.content[localeKey] || post.content.pl;
 

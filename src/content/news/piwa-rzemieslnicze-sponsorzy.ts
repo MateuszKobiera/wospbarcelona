@@ -1,8 +1,10 @@
 import type { NewsCard, NewsSource } from './_shared';
 
-const cans = '/images/blog/commons/craft-beer-puszki.jpg';
+const cans = '/images/blog/commons/craft-beer-lager.jpg';
 const glasses = '/images/blog/commons/craft-beer-szklanki.jpg';
-const cansCredit = { author: 'JIP', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Three_British_craft_brewery_beer_cans.jpg' };
+const cansCredit = { author: 'JIP', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Rock%27N%27Roll_Craft_Beer.jpg' };
+const stuCredit = { author: 'Fallaner', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Wroclaw_100_Bridges_Brewery_2021_P03_new_tank.jpg' };
+const stu = '/images/blog/commons/browar-stu-mostow-wroclaw.jpg';
 const glassesCredit = { author: 'Benoît Prieur', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Dargett_Craft_Beer_-Bi%C3%A8res.JPG' };
 
 type CardText = { kind: string; text: string };
@@ -31,10 +33,11 @@ function cards(keys: Key[], t: Partial<Record<Key, CardText>>, mapLabel = 'Mapa'
 }
 
 export const piwaRzemieslnicze: NewsSource = {
-    slug: 'polskie-piwa-rzemieslnicze-na-finale-wosp-browary-naszych-sponsorow',
+    slug: 'polscy-rzemieslnicy-na-finale-wosp-marki-naszych-sponsorow',
+    ageGate: true,
     date: '2026-12-26',
-    coverImage: cans,
-    tags: ['Sponsorzy', 'PiwoRzemieślnicze', 'PolskieBrowary', 'MojaKatalonia', 'WOŚPBarcelona'],
+    coverImage: '/images/2027/grafiki/lodowka-napoje.svg',
+    tags: ['Sponsorzy', 'Rzemiosło', 'PolskieMarki', 'Dorośli18plus', 'WOŚPBarcelona'],
     sources: [
         { label: 'Browar Stu Mostów – strona browaru', url: 'https://100mostow.pl/en/' },
         { label: 'Browar Stu Mostów – profil WROT (Wrocławska Organizacja Turystyczna)', url: 'https://wroclaw.travel/en/czlonkowie-wrot/browar-stu-mostow-2/' },
@@ -46,15 +49,15 @@ export const piwaRzemieslnicze: NewsSource = {
     ],
     content: {
         pl: {
-            title: 'Polskie piwa rzemieślnicze na Finale WOŚP w Barcelonie: poznaj browary naszych sponsorów',
-            excerpt: 'Wrocław, Wielkopolska, Dolny Śląsk, Warszawa i Gdańsk: pięć polskich browarów wspiera nasz Finał. Sprawdziliśmy, kim są, skąd się wzięły i czym się wyróżniają. A na koniec: polskie przewodniki po Katalonii z Moja Katalonia.',
+            title: 'Rzemiosło prosto z Polski: poznaj rzemieślnicze marki, które grają z nami w Barcelonie (18+)',
+            excerpt: 'Wrocław, Wielkopolska, Dolny Śląsk, Warszawa i Gdańsk: pięć polskich rzemieślniczych marek wspiera nasz Finał. Sprawdziliśmy, kim są i skąd się wzięły. Artykuł dla osób pełnoletnich, wymaga potwierdzenia wieku.',
             sections: [
                 {
                     p: [
                         'Na liście sponsorów 34. Finału WOŚP w Barcelonie jest kilka nazw, które znają miłośnicy piwa, a które mało mówią reszcie z nas: Stu Mostów, Nepo, Cztery Ściany, Funky Fluid, Rockmill. To **polskie browary rzemieślnicze**, które wspierają Finał w Barcelonie. W poprzednich artykułach o sponsorach skupialiśmy się na gastronomii, turystyce i edukacji, więc tym razem przyglądamy się im.',
                         'Zebraliśmy to, co o tych browarach można znaleźć w ich własnych opisach i w publicznych źródłach. Co ciekawe, wszystkie powstały w ciągu zaledwie kilku lat, **między 2014 a 2018 rokiem**, w czasie, gdy w Polsce rosła moda na piwo kraftowe.',
                     ],
-                    image: { src: cans, alt: 'Puszki piwa rzemieślniczego', caption: 'Piwo rzemieślnicze w puszkach. Zdjęcie ilustracyjne.', credit: cansCredit },
+                    image: { src: cans, alt: 'Szklanka jasnego piwa i puszka', caption: 'Jasne piwo rzemieślnicze w szklance obok puszki. Zdjęcie ilustracyjne.', credit: cansCredit, fit: 'contain' },
                 },
                 {
                     title: 'Pięć browarów, pięć różnych historii',
@@ -72,6 +75,7 @@ export const piwaRzemieslnicze: NewsSource = {
                         'Nazwa nawiązuje do licznych mostów nad Odrą. Według profilu browaru w serwisie Wrocławskiej Organizacji Turystycznej był to **pierwszy browar produkcyjny we Wrocławiu od 2004 roku**, czyli od upadku dawnego browaru Piast. Pomysł zrodził się około 2012 roku, a część środków na uruchomienie dołożyli prywatni inwestorzy ze Stanów Zjednoczonych.',
                         'Pod koniec 2021 roku browar rozszerzył działalność: wspólnie z wrocławską restauracją La Maddalena otworzył lokal przy ulicy Świdnickiej. Do flagowych piw należą pils w stylu bawarskim, pszeniczne z nutą banana i goździka oraz piwo bezalkoholowe.',
                     ],
+                    image: { src: stu, alt: 'Ceglany budynek Browaru Stu Mostów we Wrocławiu', caption: 'Ceglany budynek Browaru Stu Mostów przy ul. Długosza we Wrocławiu, z nowym zbiornikiem zainstalowanym w 2021 roku.', credit: stuCredit, fit: 'contain' },
                 },
                 {
                     title: 'Nepo Brewing: z piekarni w browar',
@@ -117,15 +121,15 @@ export const piwaRzemieslnicze: NewsSource = {
             ],
         },
         en: {
-            title: 'Polish craft beers at the WOŚP Finale in Barcelona: meet the breweries among our sponsors',
-            excerpt: 'Wrocław, Greater Poland, Lower Silesia, Warsaw and Gdańsk: five Polish breweries support our Finale. We checked who they are, where they come from and what sets them apart. And finally: Polish-speaking guides to Catalonia from Moja Katalonia.',
+            title: 'Craftsmanship straight from Poland: meet the artisan brands that play with us in Barcelona (18+)',
+            excerpt: 'Wrocław, Greater Poland, Lower Silesia, Warsaw and Gdańsk: five Polish artisan brands support our Finale. We checked who they are and where they come from. An article for adults, age confirmation required.',
             sections: [
                 {
                     p: [
                         'The list of sponsors of the 34th WOŚP Finale in Barcelona includes several names that beer lovers know but that tell the rest of us little: Stu Mostów, Nepo, Cztery Ściany, Funky Fluid, Rockmill. These are **Polish craft breweries** that support the Finale in Barcelona. In earlier articles about sponsors we focused on food, travel and education, so this time we take a look at them.',
                         'We gathered what can be found in the breweries\' own descriptions and in public sources. Interestingly, they were all founded within just a few years, **between 2014 and 2018**, at a time when craft beer was taking off in Poland.',
                     ],
-                    image: { src: cans, alt: 'Craft beer cans', caption: 'Craft beer in cans. Illustrative photo.', credit: cansCredit },
+                    image: { src: cans, alt: 'A glass of pale beer and a can', caption: 'Pale craft beer in a glass next to its can. Illustrative photo.', credit: cansCredit, fit: 'contain' },
                 },
                 {
                     title: 'Five breweries, five different stories',
@@ -143,6 +147,7 @@ export const piwaRzemieslnicze: NewsSource = {
                         'The name refers to the many bridges over the Oder. According to the brewery\'s profile on the Wrocław tourist organisation\'s site, it was the **first production brewery in Wrocław since 2004**, when the former Piast brewery collapsed. The idea took shape around 2012, and private investors from the United States contributed part of the funds to start it.',
                         'At the end of 2021 the brewery expanded: together with the Wrocław restaurant La Maddalena it opened a venue on Świdnicka Street. Its flagship beers include a Bavarian-style pils, a wheat beer with notes of banana and clove, and a non-alcoholic beer.',
                     ],
+                    image: { src: stu, alt: 'The red-brick building of Browar Stu Mostów in Wrocław', caption: 'The red-brick building of Browar Stu Mostów on ul. Długosza in Wrocław, with a new tank installed in 2021.', credit: stuCredit, fit: 'contain' },
                 },
                 {
                     title: 'Nepo Brewing: from bakery to brewery',
@@ -188,15 +193,15 @@ export const piwaRzemieslnicze: NewsSource = {
             ],
         },
         es: {
-            title: 'Cervezas artesanas polacas en el Final de WOŚP en Barcelona: conoce las cervecerías de nuestros patrocinadores',
-            excerpt: 'Breslavia, Gran Polonia, Baja Silesia, Varsovia y Gdansk: cinco cervecerías polacas apoyan nuestro Final. Hemos investigado quiénes son, de dónde vienen y qué las distingue. Y al final: guías en polaco por Cataluña con Moja Katalonia.',
+            title: 'Artesanía directa desde Polonia: conoce las marcas artesanas que tocan con nosotros en Barcelona (+18)',
+            excerpt: 'Breslavia, Gran Polonia, Baja Silesia, Varsovia y Gdansk: cinco marcas artesanas polacas apoyan nuestro Final. Hemos investigado quiénes son y de dónde vienen. Artículo para adultos, requiere confirmar la edad.',
             sections: [
                 {
                     p: [
                         'En la lista de patrocinadores del 34.º Final de WOŚP en Barcelona hay varios nombres que conocen los aficionados a la cerveza, pero que dicen poco al resto: Stu Mostów, Nepo, Cztery Ściany, Funky Fluid, Rockmill. Son **cervecerías artesanas polacas** que apoyan el Final en Barcelona. En artículos anteriores sobre patrocinadores nos centramos en gastronomía, turismo y educación, así que esta vez nos fijamos en ellas.',
                         'Hemos reunido lo que se puede encontrar en las descripciones de las propias cervecerías y en fuentes públicas. Curiosamente, todas nacieron en pocos años, **entre 2014 y 2018**, cuando la cerveza artesana despegaba en Polonia.',
                     ],
-                    image: { src: cans, alt: 'Latas de cerveza artesana', caption: 'Cerveza artesana en lata. Foto ilustrativa.', credit: cansCredit },
+                    image: { src: cans, alt: 'Un vaso de cerveza clara y una lata', caption: 'Cerveza artesana clara en un vaso junto a su lata. Foto ilustrativa.', credit: cansCredit, fit: 'contain' },
                 },
                 {
                     title: 'Cinco cervecerías, cinco historias distintas',
@@ -214,6 +219,7 @@ export const piwaRzemieslnicze: NewsSource = {
                         'El nombre alude a los muchos puentes sobre el Óder. Según el perfil de la cervecería en el portal de la organización turística de Breslavia, fue la **primera cervecería de producción de Breslavia desde 2004**, año en que cayó la antigua cervecería Piast. La idea tomó forma hacia 2012 y parte de los fondos para ponerla en marcha los aportaron inversores privados de Estados Unidos.',
                         'A finales de 2021 la cervecería se amplió: junto con el restaurante La Maddalena de Breslavia abrió un local en la calle Świdnicka. Entre sus cervezas más emblemáticas hay una pils de estilo bávaro, una de trigo con notas de plátano y clavo, y una sin alcohol.',
                     ],
+                    image: { src: stu, alt: 'Edificio de ladrillo rojo de la cervecería Stu Mostów en Breslavia', caption: 'El edificio de ladrillo rojo de la cervecería Stu Mostów, en la calle Długosza de Breslavia, con un nuevo depósito instalado en 2021.', credit: stuCredit, fit: 'contain' },
                 },
                 {
                     title: 'Nepo Brewing: de panadería a cervecería',
@@ -259,15 +265,15 @@ export const piwaRzemieslnicze: NewsSource = {
             ],
         },
         ca: {
-            title: 'Cerveses artesanes poloneses al Final de WOŚP a Barcelona: coneix les cerveseries dels nostres patrocinadors',
-            excerpt: 'Breslau, Gran Polònia, Baixa Silèsia, Varsòvia i Gdansk: cinc cerveseries poloneses donen suport al nostre Final. Hem investigat qui són, d\'on vénen i què les distingeix. I al final: guies en polonès per Catalunya amb Moja Katalonia.',
+            title: 'Artesania directa de Polònia: coneix les marques artesanes que toquen amb nosaltres a Barcelona (+18)',
+            excerpt: 'Breslau, Gran Polònia, Baixa Silèsia, Varsòvia i Gdansk: cinc marques artesanes poloneses donen suport al nostre Final. Hem investigat qui són i d\'on vénen. Article per a adults, cal confirmar l\'edat.',
             sections: [
                 {
                     p: [
                         'A la llista de patrocinadors del 34è Final de WOŚP a Barcelona hi ha diversos noms que coneixen els aficionats a la cervesa, però que diuen poc a la resta: Stu Mostów, Nepo, Cztery Ściany, Funky Fluid, Rockmill. Són **cerveseries artesanes poloneses** que donen suport al Final a Barcelona. En articles anteriors sobre patrocinadors ens vam centrar en gastronomia, turisme i educació, així que aquesta vegada ens hi fixem.',
                         'Hem reunit el que es pot trobar a les descripcions de les mateixes cerveseries i en fonts públiques. Curiosament, totes van néixer en pocs anys, **entre el 2014 i el 2018**, quan la cervesa artesana s\'enlairava a Polònia.',
                     ],
-                    image: { src: cans, alt: 'Llaunes de cervesa artesana', caption: 'Cervesa artesana en llauna. Foto il·lustrativa.', credit: cansCredit },
+                    image: { src: cans, alt: 'Una copa de cervesa clara i una llauna', caption: 'Cervesa artesana clara en una copa al costat de la seva llauna. Foto il·lustrativa.', credit: cansCredit, fit: 'contain' },
                 },
                 {
                     title: 'Cinc cerveseries, cinc històries diferents',
@@ -285,6 +291,7 @@ export const piwaRzemieslnicze: NewsSource = {
                         'El nom al·ludeix als molts ponts sobre l\'Oder. Segons el perfil de la cervesera al portal de l\'organització turística de Breslau, va ser la **primera cervesera de producció de Breslau des del 2004**, any en què va caure l\'antiga cervesera Piast. La idea va prendre forma cap al 2012 i part dels fons per posar-la en marxa els van aportar inversors privats dels Estats Units.',
                         'A finals del 2021 la cervesera es va ampliar: juntament amb el restaurant La Maddalena de Breslau va obrir un local al carrer Świdnicka. Entre les cerveses més emblemàtiques hi ha una pils d\'estil bavarès, una de blat amb notes de plàtan i clau d\'olor, i una sense alcohol.',
                     ],
+                    image: { src: stu, alt: 'Edifici de maó vermell de la cervesera Stu Mostów a Breslau', caption: 'L\'edifici de maó vermell de la cervesera Stu Mostów, al carrer Długosza de Breslau, amb un nou dipòsit instal·lat el 2021.', credit: stuCredit, fit: 'contain' },
                 },
                 {
                     title: 'Nepo Brewing: de forn de pa a cervesera',

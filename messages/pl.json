@@ -415,9 +415,9 @@
       },
       "12": {
         "title": "21. Bieg WOŚP \"Policz się z cukrzycą\"",
-        "description": "W niedzielę 24 stycznia 2027 biegniemy w Barcelonie! Trasę, godzinę startu i zapisy ogłosimy wkrótce.",
+        "description": "W niedzielę 17 stycznia 2027 biegniemy w Barcelonie! Trasę, godzinę startu i zapisy ogłosimy wkrótce.",
         "location": "Barcelona – miejsce wkrótce",
-        "fullDescription": "Bieg WOŚP \"Policz się z cukrzycą\" wraca do Barcelony! Pobiegniemy w niedzielę 24 stycznia 2027 roku, tydzień przed 35. Finałem WOŚP.\n\nWięcej informacji – miejsce startu, trasę, godzinę i zasady zapisów – podamy wkrótce. Obserwujcie nas na Facebooku i zaglądajcie na tę stronę.\n\nPytania? Napisz do nas: biegwospbarcelona@gmail.com"
+        "fullDescription": "Bieg WOŚP \"Policz się z cukrzycą\" wraca do Barcelony! Pobiegniemy w niedzielę 17 stycznia 2027 roku, dwa tygodnie przed 35. Finałem WOŚP.\n\nWięcej informacji – miejsce startu, trasę, godzinę i zasady zapisów – podamy wkrótce. Obserwujcie nas na Facebooku i zaglądajcie na tę stronę.\n\nPytania? Napisz do nas: biegwospbarcelona@gmail.com"
       },
       "11": {
         "title": "35. Finał WOŚP w Barcelonie",
@@ -790,7 +790,10 @@
     },
     "instagram": {
       "title": "Najnowsze posty na Instagramie",
-      "iframeTitle": "Najnowsze posty WOŚP Barcelona na Instagramie"
+      "iframeTitle": "Najnowsze posty WOŚP Barcelona na Instagramie",
+      "loadReel": "Pokaż filmik z Instagrama",
+      "openReel": "Otwórz filmik na Instagramie →",
+      "reelTitle": "Filmik WOŚP Barcelona na Instagramie"
     },
     "tiktok": {
       "title": "Najnowsze filmy na TikToku"

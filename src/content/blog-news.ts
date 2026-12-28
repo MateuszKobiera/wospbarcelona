@@ -23,6 +23,15 @@ import { owsiakOrkiestraGraDalej } from '@/content/news/owsiak-rezygnacja-orkies
 import { grafiki2027 } from '@/content/news/grafiki-2027-szukamy-sponsorow';
 import { kolorowanki35 } from '@/content/news/kolorowanki-35-final';
 import { piwaRzemieslnicze } from '@/content/news/piwa-rzemieslnicze-sponsorzy';
+import { najciekawszeLicytacje } from '@/content/news/najciekawsze-licytacje-wosp';
+import { laMaratoTv3 } from '@/content/news/la-marato-tv3-kuzyn-wosp';
+import { swiatelkoIWinogrona } from '@/content/news/swiatelko-do-nieba-i-12-winogron';
+import { odliczanie30Dni } from '@/content/news/odliczanie-30-dni-do-35-finalu';
+import { wczesniakiKatalonia } from '@/content/news/wczesniaki-w-katalonii-bcnatal';
+import { wospWLiczbach } from '@/content/news/wosp-w-liczbach-1993-2026';
+import { reisIOrszak } from '@/content/news/reis-magos-cavalcada-i-orszak';
+
+import { bieg2027Zapisy } from '@/content/news/bieg-policz-sie-z-cukrzyca-2027-zapisy';
 
 /**
  * Data-driven articles (one file per article in `src/content/news/`).
@@ -52,5 +61,14 @@ export const newsPostsI18n: BlogPostI18n[] = [
     piwaRzemieslnicze,
     grafiki2027,
     kolorowanki35,
+    bieg2027Zapisy,
     owsiakOrkiestraGraDalej,
+    // Scheduled (hidden until their `date`, see blog-i18n.tsx)
+    najciekawszeLicytacje,
+    laMaratoTv3,
+    swiatelkoIWinogrona,
+    odliczanie30Dni,
+    wczesniakiKatalonia,
+    wospWLiczbach,
+    reisIOrszak,
 ].map(buildPost);

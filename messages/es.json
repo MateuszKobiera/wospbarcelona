@@ -424,9 +424,9 @@
       },
       "12": {
         "title": "21.ª Carrera WOŚP \"Policz się z cukrzycą\"",
-        "description": "¡El domingo 24 de enero de 2027 corremos en Barcelona! Pronto anunciaremos el recorrido, la hora de salida y las inscripciones.",
+        "description": "¡El domingo 17 de enero de 2027 corremos en Barcelona! Pronto anunciaremos el recorrido, la hora de salida y las inscripciones.",
         "location": "Barcelona – lugar por confirmar",
-        "fullDescription": "¡La carrera WOŚP \"Policz się z cukrzycą\" («Cuéntate frente a la diabetes») vuelve a Barcelona! Correremos el domingo 24 de enero de 2027, una semana antes del 35.º Final de WOŚP.\n\nPronto daremos más información: lugar de salida, recorrido, horario e inscripciones. Síguenos en Facebook y vuelve a visitar esta página.\n\n¿Preguntas? Escríbenos: biegwospbarcelona@gmail.com"
+        "fullDescription": "¡La carrera WOŚP \"Policz się z cukrzycą\" («Cuéntate frente a la diabetes») vuelve a Barcelona! Correremos el domingo 17 de enero de 2027, dos semanas antes del 35.º Final de WOŚP.\n\nPronto daremos más información: lugar de salida, recorrido, horario e inscripciones. Síguenos en Facebook y vuelve a visitar esta página.\n\n¿Preguntas? Escríbenos: biegwospbarcelona@gmail.com"
       },
       "11": {
         "title": "35ª Final de WOŚP en Barcelona",
@@ -794,7 +794,10 @@
     },
     "instagram": {
       "title": "Últimas publicaciones en Instagram",
-      "iframeTitle": "Últimas publicaciones de WOŚP Barcelona en Instagram"
+      "iframeTitle": "Últimas publicaciones de WOŚP Barcelona en Instagram",
+      "loadReel": "Mostrar el vídeo de Instagram",
+      "openReel": "Abrir el vídeo en Instagram →",
+      "reelTitle": "Vídeo de WOŚP Barcelona en Instagram"
     },
     "tiktok": {
       "title": "Últimos vídeos en TikTok"

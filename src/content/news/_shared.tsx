@@ -1,5 +1,6 @@
 import React from 'react';
 import type { BlogPostI18n } from '@/content/blog-i18n';
+import { InstagramReel } from '@/components/SocialEmbeds';
 
 /**
  * Shared types + renderer for data-driven blog articles in `src/content/news/`.
@@ -26,16 +27,26 @@ export type NewsSection = {
     ol?: string[];
     /** Highlighted box with a key number */
     highlight?: { value: string; label: string };
+    /** Infographic tiles with big numbers */
+    stats?: { value: string; label: string }[];
+    /** Horizontal bar chart comparing two series (e.g. declared vs final amount) */
+    bars?: { legend: [string, string]; rows: { label: string; a: number; b: number; aText: string; bText: string }[] };
     /** Pull quote */
     quote?: { text: string; author: string };
-    /** Image shown after the text of the section */
+    /** Embedded Instagram post/reel (iframe), shown after the image; `url` is the post URL, e.g. https://www.instagram.com/reel/XYZ/ */
+    embed?: { url: string; title: string };
+    /** Image shown after the text of the section (or inside the text, see `imageAfter`) */
     image?: NewsImage;
+    /** 0-based index of the paragraph in `p` after which the image is placed (default: after all the text) */
+    imageAfter?: number;
     /** Cards for businesses/organisations (logo, name, short text, external link) */
     cards?: NewsCard[];
     /** Internal call-to-action link; `href` is locale-less, e.g. '/sponsors/34-final' */
     cta?: { label: string; href: string };
     /** Files to download (e.g. colouring pages); `file` is a public path, `thumb` defaults to `file` */
     downloads?: NewsDownload[];
+    /** Instagram reel shortcode, embedded after the text (loads only after consent) */
+    reel?: string;
 };
 
 export type NewsDownload = {
@@ -70,6 +81,8 @@ export type NewsSource = {
     coverImage: string;
     thumbnailImage?: string;
     tags: string[];
+    /** Require 18+ confirmation before the article body is shown */
+    ageGate?: boolean;
     sources?: { label: string; url: string }[];
     content: Record<Locale, NewsLocalized>;
 };
@@ -116,7 +129,46 @@ function renderSection(section: NewsSection, locale: Locale): React.ReactNode {
                     <p className="text-gray-700 font-medium">{section.highlight.label}</p>
                 </div>
             )}
-            {section.p?.map((para, i) => <p key={i}>{renderInline(para)}</p>)}
+            {section.stats && (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 not-prose">
+                    {section.stats.map((st) => (
+                        <div key={st.label} className="rounded-xl border border-red-200 bg-gradient-to-br from-red-50 via-pink-50 to-orange-50 p-4 text-center shadow-sm">
+                            <div className="text-3xl md:text-4xl font-extrabold leading-tight text-red-600">{st.value}</div>
+                            <p className="mt-1 text-sm font-medium text-gray-700">{st.label}</p>
+                        </div>
+                    ))}
+                </div>
+            )}
+            {section.bars && (
+                <div className="not-prose rounded-xl border border-red-100 bg-white p-4 shadow-sm">
+                    <div className="mb-3 flex flex-wrap gap-4 text-xs font-semibold text-gray-600">
+                        <span className="inline-flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-pink-300" />{section.bars.legend[0]}</span>
+                        <span className="inline-flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-red-600" />{section.bars.legend[1]}</span>
+                    </div>
+                    {(() => {
+                        const max = Math.max(...section.bars.rows.map((r) => Math.max(r.a, r.b)));
+                        return section.bars.rows.map((r) => (
+                            <div key={r.label} className="mb-3 last:mb-0">
+                                <div className="mb-1 text-sm font-bold text-gray-900">{r.label}</div>
+                                <div className="flex items-center gap-2">
+                                    <div className="h-4 rounded bg-pink-300" style={{ width: `${(r.a / max) * 100}%` }} />
+                                    <span className="text-xs text-gray-600 whitespace-nowrap">{r.aText}</span>
+                                </div>
+                                <div className="mt-1 flex items-center gap-2">
+                                    <div className="h-4 rounded bg-red-600" style={{ width: `${(r.b / max) * 100}%` }} />
+                                    <span className="text-xs font-semibold text-gray-900 whitespace-nowrap">{r.bText}</span>
+                                </div>
+                            </div>
+                        ));
+                    })()}
+                </div>
+            )}
+            {section.p?.map((para, i) => (
+                <React.Fragment key={i}>
+                    <p>{renderInline(para)}</p>
+                    {section.image && section.imageAfter === i && renderImage(section.image, locale)}
+                </React.Fragment>
+            ))}
             {section.ul && (
                 <ul className="space-y-1">
                     {section.ul.map((li, i) => (
@@ -131,6 +183,7 @@ function renderSection(section: NewsSection, locale: Locale): React.ReactNode {
                     ))}
                 </ol>
             )}
+            {section.reel && <InstagramReel id={section.reel} />}
             {section.quote && (
                 <blockquote className="border-l-4 border-red-500 bg-red-50/60 rounded-r-lg px-5 py-4 italic">
                     <p>„{section.quote.text}”</p>
@@ -187,7 +240,18 @@ function renderSection(section: NewsSection, locale: Locale): React.ReactNode {
                     ))}
                 </div>
             )}
-            {section.image && renderImage(section.image, locale)}
+            {section.image && section.imageAfter === undefined && renderImage(section.image, locale)}
+            {section.embed && (
+                <div className="flex justify-center my-4">
+                    <iframe
+                        src={`${section.embed.url.replace(/\/$/, '')}/embed`}
+                        title={section.embed.title}
+                        loading="lazy"
+                        allowFullScreen
+                        className="w-full max-w-[400px] h-[720px] rounded-xl border border-gray-200 bg-white shadow-md"
+                    />
+                </div>
+            )}
             {section.cta && (
                 <p>
                     <a href={`/${locale}${section.cta.href}`} className="inline-flex items-center rounded-lg bg-red-600 px-5 py-2.5 font-semibold no-underline! hover:bg-red-700 text-white!">
@@ -229,6 +293,7 @@ export function buildPost(src: NewsSource): BlogPostI18n {
         coverImage: src.coverImage,
         thumbnailImage: src.thumbnailImage,
         tags: src.tags,
+        ageGate: src.ageGate,
         social: {
             facebook: 'https://www.facebook.com/sztabWOSPBarcelona',
             instagram: 'https://www.instagram.com/wospbarcelona/',

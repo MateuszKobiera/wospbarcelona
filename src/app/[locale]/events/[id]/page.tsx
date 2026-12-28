@@ -48,18 +48,20 @@ const allEvents = [
   {
     id: 12,
     title: '21. Bieg WOŚP "Policz się z cukrzycą"',
-    description: 'Bieg WOŚP "Policz się z cukrzycą" w Barcelonie odbędzie się 24 stycznia 2027. Więcej informacji wkrótce.',
-    fullDescription: 'Bieg WOŚP "Policz się z cukrzycą" w Barcelonie odbędzie się w niedzielę 24 stycznia 2027. Więcej informacji wkrótce.',
-    date: '2027-01-24',
+    description: 'Zapisy na 21. Bieg WOŚP "Policz się z cukrzycą" w Barcelonie ruszyły! 17 stycznia 2027, 5 km. Pakiet startowy: rejestracja do 4 stycznia 2027.',
+    fullDescription: '📅 Data: 17 stycznia 2027 (niedziela)\n📍 Start i meta: do potwierdzenia\n🏃 Dystans: 5 km\n\n📝 Rejestracja jest obowiązkowa tylko, jeśli chcesz otrzymać oficjalny pakiet startowy. Termin: 4 stycznia 2027.\n1. Zarejestruj się w Slotmarket na bieg WIRTUALNY.\n2. Adres wysyłki: Dominikańska 19C, 02-738 Warszawa.\n3. W polu Klub wpisz: 6516 Barcelona.\n4. Wybierz przesyłkę krajową (Polska).\n5. Wyślij potwierdzenie rejestracji, imię, nazwisko i rozmiar koszulki na sztab@wospbarcelona.org.\n\n⚠️ Błędy w formularzu mogą oznaczać dopłatę 150 zł za przesyłkę lub brak pakietu.',
+    date: '2027-01-17',
     location: 'Barcelona',
     locationTbd: true,
     category: 'Bieg',
     image: '/images/kalendarz/bieg-2027-zapowiedz.jpg',
     gallery: [],
-    registrationRequired: false,
+    registrationRequired: true,
+    registrationLink: 'https://slotmarket.pl/pl/event/details/840/21-bieg-wosp-policz-sie-z-cukrzyca-wirtualny',
+    registrationDeadline: '04.01.2027',
     facebookLink: null,
     organizer: 'WOŚP Barcelona',
-    contact: 'biegwospbarcelona@gmail.com'
+    contact: 'sztab@wospbarcelona.org'
   },
   {
     id: 11,

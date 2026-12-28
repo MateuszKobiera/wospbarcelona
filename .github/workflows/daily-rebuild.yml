@@ -1,0 +1,23 @@
+# Rebuilds the site on Vercel every day shortly after midnight (Barcelona time),
+# so articles scheduled with a future `date` (see src/content/blog-i18n.tsx) go live automatically.
+# Setup: Vercel -> Project Settings -> Git -> Deploy Hooks -> create a hook for branch `master`,
+# then add its URL as the GitHub repository secret VERCEL_DEPLOY_HOOK_URL.
+name: Daily rebuild
+
+on:
+  schedule:
+    # 22:10 and 23:10 UTC = 00:10 Barcelona time in summer (CEST) and winter (CET) respectively
+    - cron: '10 22 * * *'
+    - cron: '10 23 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK_URL secret is not set"; exit 1; fi
+          curl -fsS -X POST "$HOOK"

@@ -75,8 +75,29 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
           ))}
         </section>
 
-        {/* Row 1: YouTube + Instagram */}
+        {/* Row 1: Facebook + Instagram */}
         <div className="grid gap-8 lg:grid-cols-2 items-start">
+          {/* Facebook */}
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 border-l-4 border-red-600 pl-3 mb-4">{t('facebook.title')}</h2>
+            <FacebookFeed />
+          </section>
+
+          {/* Instagram */}
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 border-l-4 border-red-600 pl-3 mb-4">{t('instagram.title')}</h2>
+            <InstagramFeed />
+          </section>
+        </div>
+
+        {/* Row 2: TikTok + YouTube */}
+        <div className="mt-10 grid gap-8 lg:grid-cols-2 items-start">
+          {/* TikTok */}
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 border-l-4 border-red-600 pl-3 mb-4">{t('tiktok.title')}</h2>
+            <TikTokFeed />
+          </section>
+
           {/* YouTube */}
           <section>
             <div className="flex items-end justify-between gap-4 mb-4">
@@ -116,27 +137,6 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
             ) : (
               <p className="rounded-xl bg-white border border-red-100 p-6 text-gray-700">{t('youtube.empty')}</p>
             )}
-          </section>
-
-          {/* Instagram */}
-          <section>
-            <h2 className="text-xl font-bold text-gray-900 border-l-4 border-red-600 pl-3 mb-4">{t('instagram.title')}</h2>
-            <InstagramFeed />
-          </section>
-        </div>
-
-        {/* Row 2: TikTok + Facebook */}
-        <div className="mt-10 grid gap-8 lg:grid-cols-2 items-start">
-          {/* TikTok */}
-          <section>
-            <h2 className="text-xl font-bold text-gray-900 border-l-4 border-red-600 pl-3 mb-4">{t('tiktok.title')}</h2>
-            <TikTokFeed />
-          </section>
-
-          {/* Facebook */}
-          <section>
-            <h2 className="text-xl font-bold text-gray-900 border-l-4 border-red-600 pl-3 mb-4">{t('facebook.title')}</h2>
-            <FacebookFeed />
           </section>
         </div>
       </div>
