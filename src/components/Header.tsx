@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Globe } from 'lucide-react';
 import Image from 'next/image';
+import { getAboutTabLabels, ABOUT_TAB_ORDER } from '@/content/about-tabs';
 
 const languages = [
   { code: 'pl', name: 'Polski', flag: '🇵🇱' },
@@ -30,9 +31,18 @@ export function Header() {
 
   type NavItem = { name: string; href: string; children?: { name: string; href: string }[] };
 
+  const aboutTabs = getAboutTabLabels(locale);
+
   const navigation: NavItem[] = [
     { name: t('home'), href: `/${locale}` },
-    { name: t('about'), href: `/${locale}/about` },
+    {
+      name: t('about'),
+      href: `/${locale}/about`,
+      children: ABOUT_TAB_ORDER.map((key) => ({
+        name: aboutTabs[key],
+        href: `/${locale}/about#${key}`,
+      })),
+    },
     { name: t('events'), href: `/${locale}/events` },
     { name: t('blog'), href: `/${locale}/news` },
     {
@@ -78,15 +88,26 @@ export function Header() {
                   </Link>
                   <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
                     <div className="min-w-[180px] rounded-lg bg-white border border-gray-200 shadow-lg py-2">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 whitespace-nowrap"
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
+                      {item.children.map((child) =>
+                        child.href.includes('#') ? (
+                          // Plain anchor: fires `hashchange`, so the About page switches tabs even when already open.
+                          <a
+                            key={child.href}
+                            href={child.href}
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 whitespace-nowrap"
+                          >
+                            {child.name}
+                          </a>
+                        ) : (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 whitespace-nowrap"
+                          >
+                            {child.name}
+                          </Link>
+                        )
+                      )}
                     </div>
                   </div>
                 </div>
@@ -165,17 +186,34 @@ export function Header() {
               {navigation.map((item) =>
                 item.children ? (
                   <div key={item.name}>
-                    <span className="block px-3 py-2 text-gray-700 font-medium">{item.name}</span>
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        className="block pl-8 pr-3 py-2 text-gray-600 hover:text-red-600 hover:bg-gray-50 rounded-md"
-                        onClick={toggleMenu}
-                      >
-                        {child.name}
-                      </Link>
-                    ))}
+                    <Link
+                      href={item.href}
+                      className="block px-3 py-2 text-gray-700 hover:text-red-600 font-medium"
+                      onClick={toggleMenu}
+                    >
+                      {item.name}
+                    </Link>
+                    {item.children.map((child) =>
+                      child.href.includes('#') ? (
+                        <a
+                          key={child.href}
+                          href={child.href}
+                          className="block pl-8 pr-3 py-2 text-gray-600 hover:text-red-600 hover:bg-gray-50 rounded-md"
+                          onClick={toggleMenu}
+                        >
+                          {child.name}
+                        </a>
+                      ) : (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className="block pl-8 pr-3 py-2 text-gray-600 hover:text-red-600 hover:bg-gray-50 rounded-md"
+                          onClick={toggleMenu}
+                        >
+                          {child.name}
+                        </Link>
+                      )
+                    )}
                   </div>
                 ) : (
                   <Link

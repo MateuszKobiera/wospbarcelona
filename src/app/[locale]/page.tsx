@@ -57,7 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HomeNews locale={locale} />
 
       {/* 1. THANK YOU — Finale is done */}
-      <section className="py-10 bg-gradient-to-br from-red-600 via-pink-600 to-red-700 text-white">
+      <section className="py-10 bg-gradient-to-br from-[#1b1a6b] via-[#2a2a9a] to-[#1b1a6b] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/20 backdrop-blur-sm text-white px-3 py-1.5 text-xs font-semibold mb-4">
@@ -188,8 +188,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         }}
       >
         <div
-          className="pointer-events-none absolute inset-0 bg-center bg-cover opacity-[0.03] blur-[1px]"
-          style={{ backgroundImage: "url('/images/grafiki/41_34FinalWOSP2026_kropki_modul_zapetlony_podglad.jpg')" }}
+          className="pointer-events-none absolute inset-0 bg-center bg-cover opacity-[0.08]"
+          style={{ backgroundImage: "url('/images/2027/tapeta.jpg')" }}
         />
         <div className="pointer-events-none absolute inset-y-0 left-0 w-[18%] bg-gradient-to-r from-white to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-[18%] bg-gradient-to-l from-white to-transparent" />

@@ -15,11 +15,10 @@ const FEATURED_SLUGS = [
   '35-final-wosp-zagramy-dla-noworodkow',
   'jak-dziala-wosp-skad-pieniadze-i-gdzie-trafia-sprzet',
   'ostateczny-wynik-34-finalu-wosp-263-mln-zl',
-  'czym-jest-swiatelko-do-nieba-jak-wyglada-dzien-finalu',
+  'jak-zostac-wolontariuszem-wosp-w-barcelonie',
   'wosp-gra-na-calym-swiecie-sztaby-zagraniczne-34-finalu',
   'co-czwarty-mieszkaniec-katalonii-urodzil-sie-za-granica',
   'tak-wygladal-33-final-wosp-w-barcelonie',
-  'jak-zostac-wolontariuszem-wosp-w-barcelonie',
   'sie-gotuje-sie-pomaga-smaki-swiata-z-wosp',
   'ostateczny-wynik-33-finalu-wosp-289-mln-zl',
 ];

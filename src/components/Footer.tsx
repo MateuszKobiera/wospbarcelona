@@ -29,7 +29,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-[#14134d] text-white border-t-4 border-yellow-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Logo i opis */}
@@ -54,7 +54,7 @@ export function Footer() {
                   <a
                     key={social.label}
                     href={social.href}
-                    className="bg-gray-800 hover:bg-red-600 p-2 rounded-full transition-colors"
+                    className="bg-white/10 hover:bg-red-600 p-2 rounded-full transition-colors"
                     aria-label={social.label}
                   >
                     <social.icon className="" size={20} />

@@ -289,9 +289,11 @@ export default function Final34SponsorsClient() {
     return (
         <main className="py-16 bg-gradient-to-br from-white via-red-50 to-pink-100">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <h1 className="text-4xl font-bold text-gray-900 mb-6">{t('final34.title')}</h1>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t('final34.description')}</p>
+                <div className="text-center mb-16 relative overflow-hidden rounded-3xl bg-[#1b1a6b] px-6 py-10 md:py-12 shadow-lg">
+                    <div className="absolute inset-0 opacity-25 pointer-events-none" style={{ backgroundImage: "url('/images/2027/tapeta.jpg')", backgroundSize: '420px' }} />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#1b1a6b]/80 via-[#1b1a6b]/70 to-[#1b1a6b]/95 pointer-events-none" />
+                    <h1 className="relative text-4xl font-bold text-white mb-6 drop-shadow">{t('final34.title')}</h1>
+                    <p className="relative text-xl text-white/90 max-w-3xl mx-auto">{t('final34.description')}</p>
                 </div>
 
                 <Link

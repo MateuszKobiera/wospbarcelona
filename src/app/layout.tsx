@@ -31,10 +31,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/34FinalWOSP2026_serduszko.png",
+        url: "/35FinalWOSP2027_logo.png",
         width: 800,
         height: 800,
-        alt: "WOŚP Barcelona - 34. Finał WOŚP",
+        alt: "WOŚP Barcelona - 35. Finał WOŚP",
       },
     ],
   },
@@ -42,11 +42,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WOŚP Barcelona",
     description: "Wielka Orkiestra Świątecznej Pomocy w Barcelonie. Organizujemy Finały WOŚP i wydarzenia charytatywne.",
-    images: ["/34FinalWOSP2026_serduszko.png"],
+    images: ["/35FinalWOSP2027_logo.png"],
   },
   icons: {
     icon: "/images/favicon.ico",
-    apple: "/34FinalWOSP2026_serduszko.png",
+    apple: "/images/2027/apple-icon.png",
   },
   metadataBase: new URL("https://wospbarcelona.org"),
 };

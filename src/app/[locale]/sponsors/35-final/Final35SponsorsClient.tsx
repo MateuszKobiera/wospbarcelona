@@ -39,21 +39,23 @@ export default function Final35SponsorsClient() {
         <main className="py-16 bg-gradient-to-br from-white via-red-50 to-pink-100">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Hero */}
-                <div className="text-center mb-16">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-red-100 text-red-700 px-4 py-1.5 text-sm font-semibold mb-6">
+                <div className="text-center mb-16 relative overflow-hidden rounded-3xl bg-[#1b1a6b] px-6 py-10 md:py-12 shadow-lg">
+                    <div className="absolute inset-0 opacity-25 pointer-events-none" style={{ backgroundImage: "url('/images/2027/tapeta.jpg')", backgroundSize: '420px' }} />
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#1b1a6b]/80 via-[#1b1a6b]/70 to-[#1b1a6b]/95 pointer-events-none" />
+                    <span className="relative inline-flex items-center gap-2 rounded-full bg-white/15 text-yellow-300 px-4 py-1.5 text-sm font-semibold mb-6">
                         <Sparkles className="w-4 h-4" />
                         {t('final35.badge')}
                     </span>
-                    <h1 className="text-4xl font-bold text-gray-900 mb-4">{t('final35.title')}</h1>
-                    <p className="flex items-center justify-center gap-2 text-lg font-semibold text-red-600 mb-6">
+                    <h1 className="relative text-4xl font-bold text-white mb-4 drop-shadow">{t('final35.title')}</h1>
+                    <p className="relative flex items-center justify-center gap-2 text-lg font-semibold text-yellow-300 mb-6">
                         <Baby className="w-5 h-5" />
                         {t('final35.subtitle')}
                     </p>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t('final35.description')}</p>
+                    <p className="relative text-xl text-white/90 max-w-3xl mx-auto">{t('final35.description')}</p>
                 </div>
 
                 {/* Why sponsor */}
-                <section className="rounded-2xl bg-gradient-to-br from-red-600 via-red-500 to-pink-500 text-white p-8 md:p-12 shadow-xl mb-16">
+                <section className="rounded-2xl bg-gradient-to-br from-[#1b1a6b] via-[#2a2a9a] to-[#1b1a6b] text-white p-8 md:p-12 shadow-xl mb-16">
                     <h2 className="text-3xl font-bold mb-3 text-center">{t('final35.whyTitle')}</h2>
                     <p className="text-lg text-white/90 max-w-3xl mx-auto text-center mb-10">{t('final35.whyIntro')}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

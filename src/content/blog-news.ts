@@ -19,6 +19,10 @@ import { sponsorzyRozwoj } from '@/content/news/sponsorzy-rozwoj';
 import { deliciasCukiernia } from '@/content/news/delicias-by-bea-cukiernia';
 import { lalkaKino } from '@/content/news/lalka-kino-barcelona';
 import { kosmoHisplano35 } from '@/content/news/kosmo-hisplano-35-final';
+import { owsiakOrkiestraGraDalej } from '@/content/news/owsiak-rezygnacja-orkiestra-gra-dalej';
+import { grafiki2027 } from '@/content/news/grafiki-2027-szukamy-sponsorow';
+import { kolorowanki35 } from '@/content/news/kolorowanki-35-final';
+import { piwaRzemieslnicze } from '@/content/news/piwa-rzemieslnicze-sponsorzy';
 
 /**
  * Data-driven articles (one file per article in `src/content/news/`).
@@ -45,4 +49,8 @@ export const newsPostsI18n: BlogPostI18n[] = [
     deliciasCukiernia,
     lalkaKino,
     kosmoHisplano35,
+    piwaRzemieslnicze,
+    grafiki2027,
+    kolorowanki35,
+    owsiakOrkiestraGraDalej,
 ].map(buildPost);

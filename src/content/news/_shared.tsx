@@ -34,6 +34,16 @@ export type NewsSection = {
     cards?: NewsCard[];
     /** Internal call-to-action link; `href` is locale-less, e.g. '/sponsors/34-final' */
     cta?: { label: string; href: string };
+    /** Files to download (e.g. colouring pages); `file` is a public path, `thumb` defaults to `file` */
+    downloads?: NewsDownload[];
+};
+
+export type NewsDownload = {
+    title: string;
+    file: string;
+    thumb?: string;
+    /** Short description under the title, e.g. "A4, JPG" */
+    note?: string;
 };
 
 export type NewsCard = {
@@ -65,6 +75,7 @@ export type NewsSource = {
 };
 
 const sourcesLabel: Record<Locale, string> = { pl: 'Źródła', en: 'Sources', es: 'Fuentes', ca: 'Fonts' };
+const downloadLabel: Record<Locale, string> = { pl: 'Pobierz', en: 'Download', es: 'Descargar', ca: 'Descarrega' };
 const photoLabel: Record<Locale, string> = { pl: 'Fot.', en: 'Photo:', es: 'Foto:', ca: 'Foto:' };
 
 function renderInline(text: string): React.ReactNode {
@@ -153,6 +164,25 @@ function renderSection(section: NewsSection, locale: Locale): React.ReactNode {
                                     </div>
                                 )}
                             </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+            {section.downloads && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
+                    {section.downloads.map((d) => (
+                        <div key={d.file} className="flex flex-col rounded-xl border border-red-100 bg-white p-3 shadow-sm">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={d.thumb ?? d.file} alt={d.title} loading="lazy" className="w-full h-64 object-contain rounded-lg bg-white border border-gray-100" />
+                            <div className="mt-3 font-bold text-gray-900">{d.title}</div>
+                            {d.note && <p className="text-sm text-gray-600">{d.note}</p>}
+                            <a
+                                href={d.file}
+                                download
+                                className="mt-3 inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2 font-semibold no-underline! hover:bg-red-700 text-white!"
+                            >
+                                {downloadLabel[locale]} ↓
+                            </a>
                         </div>
                     ))}
                 </div>
