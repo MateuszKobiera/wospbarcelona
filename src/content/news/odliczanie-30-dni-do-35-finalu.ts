@@ -18,6 +18,7 @@ export const odliczanie30Dni: NewsSource = {
                     p: [
                         'Pierwszy dzień nowego roku to dla nas także początek ostatniej prostej. **31 stycznia 2027 roku**, w niedzielę, Wielka Orkiestra Świątecznej Pomocy zagra swój 35. Finał, a to oznacza, że od dziś do startu zostało dokładnie 30 dni. Na grafikach, które przygotowała Fundacja, widać już wszystko, co ten Finał ma wyróżniać: słońce, księżyc, płatki śniegu i hasło „Gramy dzień i noc”.',
                     ],
+                    image: { src: '/images/2027/grafiki/odliczanie-30-dni.jpg', alt: 'Grafika odliczania: Finał WOŚP zagra za 30 dni', fit: 'contain', caption: 'Oficjalna grafika odliczania do 35. Finału.' },
                 },
                 {
                     title: 'Co już wiemy',
@@ -65,6 +66,7 @@ export const odliczanie30Dni: NewsSource = {
                     p: [
                         'The first day of the new year is also the start of the final stretch. On **31 January 2027**, a Sunday, the Great Orchestra of Christmas Charity plays its 35th Finale, which means exactly 30 days remain from today. The graphics prepared by the Foundation already show everything that will define this Finale: the sun, the moon, snowflakes and the slogan “We play day and night”.',
                     ],
+                    image: { src: '/images/2027/grafiki/odliczanie-30-dni.jpg', alt: 'Countdown graphic: the WOŚP Finale plays in 30 days', fit: 'contain', caption: 'The official countdown graphic for the 35th Finale (in Polish).' },
                 },
                 {
                     title: 'What we already know',
@@ -112,6 +114,7 @@ export const odliczanie30Dni: NewsSource = {
                     p: [
                         'El primer día del año nuevo es también el comienzo de la recta final. El **31 de enero de 2027**, domingo, la Gran Orquesta de la Ayuda Navideña toca su 35.ª Final, lo que significa que desde hoy faltan exactamente 30 días. En los gráficos preparados por la Fundación ya se ve todo lo que caracterizará esta Final: el sol, la luna, los copos de nieve y el lema «Tocamos de día y de noche».',
                     ],
+                    image: { src: '/images/2027/grafiki/odliczanie-30-dni.jpg', alt: 'Gráfico de cuenta atrás: la Final de WOŚP toca dentro de 30 días', fit: 'contain', caption: 'El gráfico oficial de cuenta atrás de la 35.ª Final (en polaco).' },
                 },
                 {
                     title: 'Lo que ya sabemos',
@@ -159,6 +162,7 @@ export const odliczanie30Dni: NewsSource = {
                     p: [
                         'El primer dia de l\'any nou és també l\'inici de la recta final. El **31 de gener de 2027**, diumenge, la Gran Orquestra de l\'Ajuda de Nadal toca la 35a Final, la qual cosa vol dir que des d\'avui falten exactament 30 dies. Als gràfics preparats per la Fundació ja es veu tot el que caracteritzarà aquesta Final: el sol, la lluna, els flocs de neu i el lema «Toquem de dia i de nit».',
                     ],
+                    image: { src: '/images/2027/grafiki/odliczanie-30-dni.jpg', alt: 'Gràfic de compte enrere: la Final de WOŚP toca d\'aquí a 30 dies', fit: 'contain', caption: 'El gràfic oficial de compte enrere de la 35a Final (en polonès).' },
                 },
                 {
                     title: 'El que ja sabem',

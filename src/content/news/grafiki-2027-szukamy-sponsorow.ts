@@ -120,7 +120,6 @@ export const grafiki2027: NewsSource = {
                     p: [
                         'Wreszcie odliczanie i rejestracja wolontariuszy: w ostatnich tygodniach Fundacja publikowała grafiki z liczbą dni do Finału, a na nas czekają jeszcze zapisy do sztabu. Jeśli chcesz zagrać z nami, wystarczy napisać.',
                     ],
-                    image: im('odliczanie-30-dni', 'Grafika odliczania „Finał WOŚP zagra za 30 dni”', 'Odliczanie do 35. Finału: „Zagra za 30 dni”.'),
                 },
                 {
                     title: 'Wysyłamy wiadomości do wielu firm',
@@ -254,7 +253,6 @@ export const grafiki2027: NewsSource = {
                     p: [
                         'Finally the countdown and volunteer registration: in recent weeks the Foundation has published graphics with the number of days to the Finale, and sign-ups to our staff are still open. If you want to play with us, just write.',
                     ],
-                    image: im('odliczanie-30-dni', 'Countdown graphic “WOŚP Finale plays in 30 days”', 'Countdown to the 35th Finale: “Plays in 30 days”.'),
                 },
                 {
                     title: 'We are sending messages to many businesses',
@@ -386,7 +384,6 @@ export const grafiki2027: NewsSource = {
                     p: [
                         'Por último, la cuenta atrás y el registro de voluntarios: estas semanas la Fundación publica gráficos con los días que faltan para el Final y las inscripciones en nuestro equipo siguen abiertas. Si quieres tocar con nosotros, solo tienes que escribir.',
                     ],
-                    image: im('odliczanie-30-dni', 'Gráfico de cuenta atrás «El Final de WOŚP toca en 30 días»', 'Cuenta atrás para el 35.º Final: «Toca en 30 días».'),
                 },
                 {
                     title: 'Estamos enviando mensajes a muchas empresas',
@@ -518,7 +515,6 @@ export const grafiki2027: NewsSource = {
                     p: [
                         'Finalment, el compte enrere i el registre de voluntaris: aquestes setmanes la Fundació publica gràfics amb els dies que falten per al Final i les inscripcions al nostre equip continuen obertes. Si vols tocar amb nosaltres, només cal que escriguis.',
                     ],
-                    image: im('odliczanie-30-dni', 'Gràfic de compte enrere «El Final de WOŚP toca d\'aquí a 30 dies»', 'Compte enrere cap al 35è Final: «Toca d\'aquí a 30 dies».'),
                 },
                 {
                     title: 'Estem enviant missatges a moltes empreses',
