@@ -7,7 +7,7 @@ export const bieg2027Zapisy: NewsSource = {
     date: '2026-12-28',
     coverImage: '/images/2027/grafiki/bieg-logo.jpg',
     coverFit: 'contain',
-    thumbnailImage: '/images/2027/grafiki/bieg-logo.jpg',
+    thumbnailImage: '/images/2027/grafiki/bieg-miniatura-uczestnicy.jpg',
     tags: ['35FinałWOŚP', 'BiegWOŚP', 'PoliczSięZCukrzycą', 'Barcelona'],
     sources: [{ label: 'Slotmarket – 21. Bieg WOŚP (wirtualny)', url: slotmarket }],
     content: {
@@ -36,11 +36,12 @@ export const bieg2027Zapisy: NewsSource = {
                 {
                     title: 'Uwaga na formularz',
                     p: ['Pakiety dotrą w jednej, darmowej przesyłce zbiorczej tylko wtedy, gdy formularz w Slotmarket jest wypełniony poprawnie. **Błąd może oznaczać dopłatę 150 zł za przesyłkę albo brak pakietu.** Przed wysłaniem sprawdź adres i pole „Klub”.'],
-                    image: { src: '/images/2027/grafiki/bieg-19-skok.jpg', alt: 'Biegacz w koszulce 19. Biegu mija osobę z flagą Orkiestry w Barcelonie', caption: 'Biegniemy pod flagą Orkiestry. 19. Bieg w Barcelonie, styczeń 2025.', fit: 'contain' },
+                    image: { src: '/images/2027/grafiki/bieg-koszulka.jpg', alt: 'Pomarańczowa koszulka 21. Biegu „Policz się z cukrzycą”', caption: 'Koszulka 21. Biegu „Policz się z cukrzycą”.', fit: 'contain' },
                 },
                 {
                     title: 'Masz pytania?',
                     p: ['Napisz do nas na **sztab@wospbarcelona.org**. O miejscu startu i mety damy znać, gdy tylko je potwierdzimy.'],
+                    image: { src: '/images/2027/grafiki/bieg-19-skok.jpg', alt: 'Biegacz w koszulce 19. Biegu mija osobę z flagą Orkiestry w Barcelonie', caption: 'Biegniemy pod flagą Orkiestry. 19. Bieg w Barcelonie, styczeń 2025.', fit: 'contain' },
                     cta: { label: 'Szczegóły wydarzenia', href: '/events/12' },
                 },
             ],
@@ -70,11 +71,12 @@ export const bieg2027Zapisy: NewsSource = {
                 {
                     title: 'Fill in the form carefully',
                     p: ['The packs arrive in one free group shipment only if the Slotmarket form is filled in correctly. **A mistake can mean an extra 150 zł for shipping or no pack at all.** Check the address and the “Klub” field before you submit.'],
-                    image: { src: '/images/2027/grafiki/bieg-19-skok.jpg', alt: 'A runner in a 19th Run T-shirt passes a person holding the Orchestra flag in Barcelona', caption: 'We run under the Orchestra flag. The 19th Run in Barcelona, January 2025.', fit: 'contain' },
+                    image: { src: '/images/2027/grafiki/bieg-koszulka.jpg', alt: 'Orange T-shirt of the 21st “Count yourself in with diabetes” Run', caption: 'The T-shirt of the 21st run.', fit: 'contain' },
                 },
                 {
                     title: 'Questions?',
                     p: ['Write to us at **sztab@wospbarcelona.org**. We will announce the start and finish as soon as they are confirmed.'],
+                    image: { src: '/images/2027/grafiki/bieg-19-skok.jpg', alt: 'A runner in a 19th Run T-shirt passes a person holding the Orchestra flag in Barcelona', caption: 'We run under the Orchestra flag. The 19th Run in Barcelona, January 2025.', fit: 'contain' },
                     cta: { label: 'Event details', href: '/events/12' },
                 },
             ],
@@ -104,11 +106,12 @@ export const bieg2027Zapisy: NewsSource = {
                 {
                     title: 'Cuidado con el formulario',
                     p: ['Los packs llegan en un único envío colectivo y gratuito solo si el formulario de Slotmarket está bien rellenado. **Un error puede suponer un pago extra de 150 zł por el envío o quedarte sin pack.** Revisa la dirección y el campo «Klub» antes de enviarlo.'],
-                    image: { src: '/images/2027/grafiki/bieg-19-skok.jpg', alt: 'Un corredor con la camiseta de la 19.ª carrera pasa junto a una persona con la bandera de la Orquesta en Barcelona', caption: 'Corremos bajo la bandera de la Orquesta. La 19.ª carrera en Barcelona, enero de 2025.', fit: 'contain' },
+                    image: { src: '/images/2027/grafiki/bieg-koszulka.jpg', alt: 'Camiseta naranja de la 21.ª carrera «Cuéntate con la diabetes»', caption: 'La camiseta de la 21.ª carrera.', fit: 'contain' },
                 },
                 {
                     title: '¿Tienes preguntas?',
                     p: ['Escríbenos a **sztab@wospbarcelona.org**. Anunciaremos la salida y la meta en cuanto estén confirmadas.'],
+                    image: { src: '/images/2027/grafiki/bieg-19-skok.jpg', alt: 'Un corredor con la camiseta de la 19.ª carrera pasa junto a una persona con la bandera de la Orquesta en Barcelona', caption: 'Corremos bajo la bandera de la Orquesta. La 19.ª carrera en Barcelona, enero de 2025.', fit: 'contain' },
                     cta: { label: 'Detalles del evento', href: '/events/12' },
                 },
             ],
@@ -138,11 +141,12 @@ export const bieg2027Zapisy: NewsSource = {
                 {
                     title: 'Compte amb el formulari',
                     p: ['Els paquets arriben en un únic enviament col·lectiu i gratuït només si el formulari de Slotmarket està ben omplert. **Un error pot suposar un pagament extra de 150 zł per l’enviament o quedar-te sense paquet.** Revisa l’adreça i el camp «Klub» abans d’enviar-lo.'],
-                    image: { src: '/images/2027/grafiki/bieg-19-skok.jpg', alt: 'Un corredor amb la samarreta de la 19a cursa passa davant d’una persona amb la bandera de l’Orquestra a Barcelona', caption: 'Correm sota la bandera de l’Orquestra. La 19a cursa a Barcelona, gener de 2025.', fit: 'contain' },
+                    image: { src: '/images/2027/grafiki/bieg-koszulka.jpg', alt: 'Samarreta taronja de la 21a cursa «Compta’t amb la diabetis»', caption: 'La samarreta de la 21a cursa.', fit: 'contain' },
                 },
                 {
                     title: 'Tens preguntes?',
                     p: ['Escriu-nos a **sztab@wospbarcelona.org**. Anunciarem la sortida i l’arribada tan bon punt estiguin confirmades.'],
+                    image: { src: '/images/2027/grafiki/bieg-19-skok.jpg', alt: 'Un corredor amb la samarreta de la 19a cursa passa davant d’una persona amb la bandera de l’Orquestra a Barcelona', caption: 'Correm sota la bandera de l’Orquestra. La 19a cursa a Barcelona, gener de 2025.', fit: 'contain' },
                     cta: { label: 'Detalls de l’esdeveniment', href: '/events/12' },
                 },
             ],
